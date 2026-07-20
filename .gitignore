@@ -1,0 +1,12 @@
+# Source / working materials — not part of the deployed website
+*.zip
+/Logo.jpeg
+/Purification.jpeg
+/Purification 2.jpeg
+/Refill Station.jpeg
+/Vitality H2O Results SANAS (1).pdf
+/Website Mock up use as reference.png
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
