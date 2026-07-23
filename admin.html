@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitality H₂O — Orders Dashboard</title>
+<meta name="description" content="Vitality H2O admin dashboard — orders &amp; members overview (prototype).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#072a5e; --navy2:#0c3c7c; --blue:#1466b8; --blue2:#1b7fce; --sky:#38b6f0;
+    --green:#35b34a; --amber:#e0952f; --red:#d64545; --ink:#16233d; --muted:#5b6b86; --muted2:#6b7891;
+    --line:#e6eef8; --line2:#e8eef7; --surface:#f5f9fd; --surface2:#eef4fb;
+    --shadow:0 6px 22px rgba(12,60,124,.06); --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--surface);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif;margin:0;line-height:1.2;}
+  button{font-family:inherit;cursor:pointer;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+  /* Top bar */
+  header.top{background:linear-gradient(115deg,var(--navy),var(--blue));color:#fff;padding:18px 0;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px rgba(7,34,74,.2);}
+  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{height:44px;width:auto;border-radius:8px;background:#fff;padding:2px;}
+  .brand .n{font-family:'Poppins';font-weight:700;font-size:17px;letter-spacing:.4px;}
+  .brand .s{font-size:11px;color:#bcd6f2;letter-spacing:1px;text-transform:uppercase;}
+  .top-actions{display:flex;align-items:center;gap:10px;}
+  .demo-badge{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:100px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:10px;font-weight:700;font-size:14px;padding:10px 16px;transition:transform .15s ease,filter .15s ease;}
+  .btn-light{background:#fff;color:var(--navy2);}
+  .btn-light:hover{transform:translateY(-1px);}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);}
+  .btn-ghost:hover{background:rgba(255,255,255,.2);}
+
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px;}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);}
+  .kpi .lbl{font-size:12.5px;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:.5px;}
+  .kpi .val{font-family:'Poppins';font-size:30px;font-weight:700;color:var(--navy2);margin-top:8px;}
+  .kpi .val.green{color:var(--green);}
+  .kpi .val.amber{color:var(--amber);}
+  .kpi .sub{font-size:12.5px;color:var(--muted2);margin-top:4px;}
+
+  /* Tabs + toolbar */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px;}
+  .tabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:11px;padding:4px;box-shadow:var(--shadow);}
+  .tabs button{background:none;border:none;padding:9px 18px;font-size:14px;font-weight:600;color:var(--muted);border-radius:8px;}
+  .tabs button.active{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;}
+  .search{position:relative;}
+  .search input{width:280px;max-width:60vw;padding:11px 14px 11px 38px;border:1px solid #dbe6f3;border-radius:10px;font-size:14px;outline:none;background:#fff;}
+  .search input:focus{border-color:var(--blue2);}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted2);}
+
+  /* Table */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:18px;overflow:hidden;}
+  .table-scroll{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;min-width:820px;}
+  th,td{text-align:left;padding:15px 18px;font-size:14px;border-bottom:1px solid #f0f4fa;vertical-align:middle;}
+  th{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted2);background:var(--surface);position:sticky;top:0;}
+  tbody tr:hover{background:#fafcff;}
+  td.num{font-family:'Poppins';font-weight:700;color:var(--navy2);}
+  td .who{font-weight:600;color:var(--ink);}
+  td .sub{font-size:12.5px;color:var(--muted2);margin-top:2px;}
+  td .items{font-size:13px;color:var(--muted);line-height:1.5;}
+  td.amt{font-weight:700;color:var(--navy2);white-space:nowrap;}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:100px;}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;}
+  .badge.paid{color:#1f8a3b;background:#e7f6ea;}
+  .badge.pending{color:#b9791d;background:#fdf1dd;}
+  .badge.collected{color:#1466b8;background:#e6f0fb;}
+  .act{background:var(--surface2);border:1px solid #d9e7f7;color:var(--blue);border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;}
+  .act:hover{border-color:var(--blue2);}
+  .empty{padding:60px 20px;text-align:center;color:var(--muted);}
+  .foot-note{color:var(--muted2);font-size:12.5px;margin:24px 0 40px;text-align:center;line-height:1.6;}
+
+  /* Passcode gate */
+  .gate{position:fixed;inset:0;background:linear-gradient(125deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;}
+  .gate.hidden{display:none;}
+  .gate-card{background:#fff;border-radius:18px;padding:38px 34px;width:360px;max-width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);}
+  .gate-card img{height:56px;margin:0 auto 16px;border-radius:10px;}
+  .gate-card h2{font-size:21px;color:var(--navy2);}
+  .gate-card p{font-size:13.5px;color:var(--muted);margin-top:8px;}
+  .gate-card input{width:100%;margin-top:20px;padding:13px 14px;border:1px solid #dbe6f3;border-radius:10px;font-size:16px;text-align:center;letter-spacing:4px;outline:none;}
+  .gate-card input:focus{border-color:var(--blue2);}
+  .gate-card .btn{width:100%;justify-content:center;margin-top:14px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;}
+  .gate-err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px;}
+  .gate-hint{font-size:12px;color:var(--muted2);margin-top:16px;}
+
+  @media (max-width:900px){ .kpis{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .kpis{grid-template-columns:1fr;} .search input{width:100%;} }
+</style>
+</head>
+<body>
+
+<!-- Passcode gate (prototype only — NOT real authentication) -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <img src="assets/logo.jpeg" alt="Vitality H2O">
+    <h2>Orders Dashboard</h2>
+    <p>Enter your passcode to view orders and members.</p>
+    <input type="password" id="passInput" maxlength="8" placeholder="••••" inputmode="numeric" autocomplete="off">
+    <button class="btn" id="passBtn">Unlock Dashboard</button>
+    <div class="gate-err" id="gateErr"></div>
+    <div class="gate-hint">Demo passcode: <b>1234</b> · Prototype only — replace with real login in production.</div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <img src="assets/logo.jpeg" alt="Vitality H2O">
+      <div><div class="n">VITALITY H₂O</div><div class="s">Orders Dashboard</div></div>
+    </div>
+    <div class="top-actions">
+      <span class="demo-badge">Prototype · local data</span>
+      <a class="btn btn-ghost" href="index.html">View storefront</a>
+      <button class="btn btn-light" id="lockBtn">Lock</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button data-tab="orders" class="active">Orders</button>
+      <button data-tab="members">Members</button>
+    </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Search order #, name, email…">
+    </div>
+  </div>
+
+  <div class="panel"><div class="table-scroll"><table id="ordersTable"></table></div></div>
+  <div class="panel" id="membersPanel" style="display:none;"><div class="table-scroll"><table id="membersTable"></table></div></div>
+
+  <div class="foot-note">
+    Data is stored locally in this browser (<code>localStorage</code>) for the prototype. Orders placed on the
+    storefront appear here automatically. In production this dashboard is backed by a secure database and login,
+    with payments confirmed by PayFast's server-to-server notification (ITN).
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var ORDERS_KEY = 'vh2o_orders', SEQ_KEY = 'vh2o_order_seq', SEED_KEY = 'vh2o_seeded';
+  var PASSCODE = '1234'; // DEMO ONLY — replace with real auth in production.
+
+  function money(n){ return 'R' + Number(n||0).toLocaleString('en-ZA'); }
+  function loadOrders(){ try{ return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; }catch(e){ return []; } }
+  function saveOrders(o){ try{ localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); }catch(e){} }
+
+  /* ---- Seed demo orders once so the dashboard looks alive ---- */
+  function daysAgo(d, h){ var t = new Date(); t.setDate(t.getDate()-d); if(h!=null){ t.setHours(h,15,0,0); } return t.toISOString(); }
+  function seed(){
+    if(localStorage.getItem(SEED_KEY)) { return; }
+    var demo = [
+      { no:'VH2O-1041', date:daysAgo(6,9),  customer:{name:'Thabo Mokoena', email:'thabo.m@gmail.com', phone:'082 551 2093'},
+        items:[{title:'20L Bottled Water', variant:'Reverse Osmosis', qty:4, price:55}], total:220, fulfilment:'Collection', status:'COLLECTED' },
+      { no:'VH2O-1042', date:daysAgo(4,14), customer:{name:'Lerato Dlamini', email:'lerato.d@outlook.com', phone:'073 220 8841'},
+        items:[{title:'5L Bottled Water', variant:'Alkaline', qty:6, price:30},{title:'500ml Bottled Water', variant:'Reverse Osmosis', qty:12, price:10}], total:300, fulfilment:'Collection', status:'PAID' },
+      { no:'VH2O-1043', date:daysAgo(3,11), customer:{name:'Riverside Gym', email:'orders@riversidegym.co.za', phone:'011 447 9902'},
+        items:[{title:'20L Bottled Water', variant:'Alkaline', qty:10, price:55}], total:550, fulfilment:'Collection', status:'PAID' },
+      { no:'VH2O-1044', date:daysAgo(1,16), customer:{name:'Nadia Patel', email:'nadia.patel@gmail.com', phone:'084 909 1123'},
+        items:[{title:'10L Bottled Water', variant:'Reverse Osmosis', qty:3, price:45}], total:135, fulfilment:'Collection', status:'PAID' },
+      { no:'VH2O-1045', date:daysAgo(0,8),  customer:{name:'Sipho Nkosi', email:'sipho.nkosi@webmail.co.za', phone:'071 665 4420'},
+        items:[{title:'1.5L Bottled Water', variant:'Alkaline', qty:8, price:18}], total:144, fulfilment:'Collection', status:'PENDING' },
+      { no:'VH2O-1046', date:daysAgo(0,10), customer:{name:'Thabo Mokoena', email:'thabo.m@gmail.com', phone:'082 551 2093'},
+        items:[{title:'20L Bottled Water', variant:'Reverse Osmosis', qty:2, price:55},{title:'5L Bottled Water', variant:'Reverse Osmosis', qty:2, price:30}], total:170, fulfilment:'Collection', status:'PENDING' }
+    ];
+    var existing = loadOrders();
+    // Prepend demo orders that aren't already present.
+    var nums = {}; existing.forEach(function(o){ nums[o.no]=1; });
+    demo.forEach(function(o){ if(!nums[o.no]){ existing.push(o); } });
+    saveOrders(existing);
+    if(!localStorage.getItem(SEQ_KEY)){ localStorage.setItem(SEQ_KEY, '1050'); }
+    localStorage.setItem(SEED_KEY, '1');
+  }
+
+  function statusBadge(s){
+    var cls = s==='PAID' ? 'paid' : (s==='COLLECTED' ? 'collected' : 'pending');
+    var label = s.charAt(0) + s.slice(1).toLowerCase();
+    return '<span class="badge '+cls+'">'+label+'</span>';
+  }
+  function nextStatus(s){ return s==='PENDING' ? 'PAID' : (s==='PAID' ? 'COLLECTED' : 'PENDING'); }
+  function actionLabel(s){ return s==='PENDING' ? 'Mark paid' : (s==='PAID' ? 'Mark collected' : 'Reopen'); }
+  function itemsText(o){ return o.items.map(function(it){ return it.qty+'× '+it.title+(it.variant?' ('+it.variant+')':''); }).join('<br>'); }
+  function fmtDate(iso){ var d=new Date(iso); return d.toLocaleDateString('en-ZA',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit',hour12:false}); }
+  function isToday(iso){ var d=new Date(iso), n=new Date(); return d.toDateString()===n.toDateString(); }
+
+  var currentTab = 'orders', query = '';
+
+  function filtered(orders){
+    if(!query){ return orders; }
+    var q = query.toLowerCase();
+    return orders.filter(function(o){
+      return (o.no+' '+o.customer.name+' '+o.customer.email+' '+o.status).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function renderKpis(orders){
+    var revenue = orders.filter(function(o){ return o.status!=='PENDING'; }).reduce(function(s,o){ return s+o.total; }, 0);
+    var pending = orders.filter(function(o){ return o.status==='PENDING'; }).length;
+    var today = orders.filter(function(o){ return isToday(o.date); }).length;
+    var html =
+      '<div class="kpi"><div class="lbl">Total Orders</div><div class="val">'+orders.length+'</div><div class="sub">all time</div></div>'+
+      '<div class="kpi"><div class="lbl">Revenue</div><div class="val green">'+money(revenue)+'</div><div class="sub">paid &amp; collected</div></div>'+
+      '<div class="kpi"><div class="lbl">Awaiting Payment</div><div class="val amber">'+pending+'</div><div class="sub">pending orders</div></div>'+
+      '<div class="kpi"><div class="lbl">Orders Today</div><div class="val">'+today+'</div><div class="sub">'+new Date().toLocaleDateString('en-ZA',{day:'2-digit',month:'short'})+'</div></div>';
+    document.getElementById('kpis').innerHTML = html;
+  }
+
+  function renderOrders(){
+    var orders = loadOrders().slice().sort(function(a,b){ return new Date(b.date)-new Date(a.date); });
+    renderKpis(orders);
+    var rows = filtered(orders);
+    var t = document.getElementById('ordersTable');
+    if(!rows.length){
+      t.innerHTML = '<tbody><tr><td class="empty">No orders match your search.</td></tr></tbody>';
+      return;
+    }
+    var head = '<thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>';
+    var body = rows.map(function(o){
+      return '<tr>'+
+        '<td class="num">'+o.no+'</td>'+
+        '<td>'+fmtDate(o.date)+'</td>'+
+        '<td><div class="who">'+o.customer.name+'</div><div class="sub">'+o.customer.email+'</div><div class="sub">'+o.customer.phone+'</div></td>'+
+        '<td><div class="items">'+itemsText(o)+'</div></td>'+
+        '<td class="amt">'+money(o.total)+'</td>'+
+        '<td>'+statusBadge(o.status)+'</td>'+
+        '<td><button class="act" data-no="'+o.no+'">'+actionLabel(o.status)+'</button></td>'+
+      '</tr>';
+    }).join('');
+    t.innerHTML = head + '<tbody>'+body+'</tbody>';
+    Array.prototype.forEach.call(t.querySelectorAll('.act'), function(btn){
+      btn.addEventListener('click', function(){
+        var no = btn.getAttribute('data-no');
+        var all = loadOrders();
+        for(var i=0;i<all.length;i++){ if(all[i].no===no){ all[i].status = nextStatus(all[i].status); break; } }
+        saveOrders(all); renderOrders();
+      });
+    });
+  }
+
+  function renderMembers(){
+    var orders = loadOrders();
+    var map = {};
+    orders.forEach(function(o){
+      var key = o.customer.email.toLowerCase();
+      if(!map[key]){ map[key] = { name:o.customer.name, email:o.customer.email, phone:o.customer.phone, orders:0, spent:0, last:o.date }; }
+      var m = map[key];
+      m.orders += 1;
+      if(o.status!=='PENDING'){ m.spent += o.total; }
+      if(new Date(o.date) > new Date(m.last)){ m.last = o.date; m.name = o.customer.name; m.phone = o.customer.phone; }
+    });
+    var members = Object.keys(map).map(function(k){ return map[k]; }).sort(function(a,b){ return b.spent-a.spent; });
+    if(query){
+      var q = query.toLowerCase();
+      members = members.filter(function(m){ return (m.name+' '+m.email).toLowerCase().indexOf(q)!==-1; });
+    }
+    var t = document.getElementById('membersTable');
+    if(!members.length){
+      t.innerHTML = '<tbody><tr><td class="empty">No members match your search.</td></tr></tbody>';
+      return;
+    }
+    var head = '<thead><tr><th>Member</th><th>Email</th><th>Phone</th><th>Orders</th><th>Total Spent</th><th>Last Order</th></tr></thead>';
+    var body = members.map(function(m){
+      return '<tr>'+
+        '<td><div class="who">'+m.name+'</div></td>'+
+        '<td>'+m.email+'</td>'+
+        '<td>'+m.phone+'</td>'+
+        '<td class="num">'+m.orders+'</td>'+
+        '<td class="amt">'+money(m.spent)+'</td>'+
+        '<td>'+fmtDate(m.last)+'</td>'+
+      '</tr>';
+    }).join('');
+    t.innerHTML = head + '<tbody>'+body+'</tbody>';
+  }
+
+  function renderAll(){
+    if(currentTab==='orders'){ renderOrders(); } else { renderKpis(loadOrders()); renderMembers(); }
+  }
+
+  /* ---- Tabs + search ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      currentTab = b.getAttribute('data-tab');
+      document.querySelector('.panel').style.display = currentTab==='orders' ? 'block' : 'none';
+      document.getElementById('membersPanel').style.display = currentTab==='members' ? 'block' : 'none';
+      renderAll();
+    });
+  });
+  document.getElementById('searchInput').addEventListener('input', function(e){ query = e.target.value.trim(); renderAll(); });
+
+  /* ---- Passcode gate ---- */
+  var gate = document.getElementById('gate'), passInput = document.getElementById('passInput'), gateErr = document.getElementById('gateErr');
+  function unlock(){
+    if(passInput.value === PASSCODE){
+      gate.classList.add('hidden');
+      seed();
+      renderAll();
+    } else {
+      gateErr.textContent = 'Incorrect passcode. Try again.';
+      passInput.value = ''; passInput.focus();
+    }
+  }
+  document.getElementById('passBtn').addEventListener('click', unlock);
+  passInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ unlock(); } });
+  document.getElementById('lockBtn').addEventListener('click', function(){ gate.classList.remove('hidden'); passInput.value=''; gateErr.textContent=''; passInput.focus(); });
+
+  passInput.focus();
+})();
+</script>
+</body>
+</html>

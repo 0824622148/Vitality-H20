@@ -319,6 +319,102 @@
   @media (max-width:380px){
     .hero h1{font-size:31px;}
   }
+
+  /* ---------- Cart / Checkout (prototype e-commerce) ---------- */
+  .card-amount{font-family:'Poppins',sans-serif;font-size:23px;font-weight:700;color:var(--navy2);margin-top:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .card-amount .sub{font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;color:var(--muted2);}
+  .qty-row{display:flex;align-items:center;gap:12px;margin-top:16px;}
+  .qty-row .qty-label{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted2);}
+  .qty{display:inline-flex;align-items:center;border:1.5px solid #cfe0f3;border-radius:9px;overflow:hidden;background:#fff;}
+  .qty button{width:32px;height:34px;background:#f5f9fd;border:none;color:var(--blue);font-size:18px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;}
+  .qty button:hover{background:var(--surface2);color:var(--blue2);}
+  .qty span{min-width:36px;text-align:center;font-size:14.5px;font-weight:700;color:var(--ink);}
+
+  .cart-btn{position:relative;background:#fff;border:1px solid #dbe6f3;border-radius:10px;padding:9px 11px;display:inline-flex;align-items:center;color:var(--blue);transition:border-color .15s ease,color .15s ease;}
+  .cart-btn:hover{border-color:var(--blue2);color:var(--blue2);}
+  .cart-btn svg{width:21px;height:21px;}
+  .cart-count{position:absolute;top:-8px;right:-8px;background:var(--green);color:#fff;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:100px;display:flex;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 3px 8px rgba(53,179,74,.4);}
+  .cart-count.hidden{display:none;}
+
+  .cart-overlay{position:fixed;inset:0;background:rgba(7,34,74,.5);opacity:0;visibility:hidden;transition:opacity .25s ease;z-index:200;backdrop-filter:blur(2px);}
+  .cart-overlay.open{opacity:1;visibility:visible;}
+  .cart-panel{position:fixed;top:0;right:0;height:100%;width:410px;max-width:92vw;background:#fff;box-shadow:-24px 0 70px rgba(12,60,124,.22);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:201;display:flex;flex-direction:column;}
+  .cart-panel.open{transform:translateX(0);}
+  .cart-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line2);}
+  .cart-head h3{font-size:19px;font-weight:700;color:var(--navy2);}
+  .cart-close{background:none;border:none;font-size:30px;line-height:1;color:var(--muted2);padding:0 4px;}
+  .cart-close:hover{color:var(--ink);}
+  .cart-body{flex:1;overflow-y:auto;padding:8px 24px;}
+  .cart-empty{text-align:center;color:var(--muted);font-size:15px;line-height:1.7;padding:60px 10px;}
+  .cart-line{display:flex;gap:14px;justify-content:space-between;padding:18px 0;border-bottom:1px solid #f0f4fa;}
+  .cart-line-main{min-width:0;}
+  .cart-line-title{font-size:15px;font-weight:700;color:var(--ink);}
+  .cart-line-variant{display:inline-block;font-size:11.5px;font-weight:700;color:var(--blue);background:var(--surface2);padding:2px 9px;border-radius:100px;margin-top:6px;}
+  .cart-line-variant.alk{color:#2a9c3d;background:#e7f6ea;}
+  .cart-line-price{font-size:12.5px;color:var(--muted2);margin-top:8px;}
+  .cart-line-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;}
+  .cart-line-total{font-size:15px;font-weight:700;color:var(--navy2);}
+  .cart-remove{background:none;border:none;color:#c65a5a;font-size:12px;font-weight:600;padding:0;}
+  .cart-remove:hover{text-decoration:underline;}
+  .cart-foot{padding:20px 24px;border-top:1px solid var(--line2);background:var(--surface);}
+  .cart-subtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
+  .cart-subtotal span:first-child{font-size:15px;font-weight:600;color:var(--muted);}
+  .cart-subtotal span:last-child{font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:var(--navy2);}
+
+  /* ---------- Checkout page ---------- */
+  .checkout-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:start;}
+  .co-summary{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);position:sticky;top:96px;}
+  .co-summary h3{font-size:18px;font-weight:700;color:var(--navy2);margin-bottom:6px;}
+  .co-line{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #f0f4fa;font-size:14.5px;}
+  .co-line .co-name{color:var(--ink);font-weight:600;}
+  .co-line .co-meta{color:var(--muted2);font-size:12.5px;margin-top:3px;}
+  .co-line .co-amt{font-weight:700;color:var(--navy2);white-space:nowrap;}
+  .co-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;margin-top:4px;}
+  .co-total span:first-child{font-size:16px;font-weight:600;color:var(--muted);}
+  .co-total span:last-child{font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;color:var(--navy2);}
+  .co-collect{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border:1px solid #d9e7f7;border-radius:12px;padding:14px 16px;margin-top:20px;font-size:13.5px;color:#3a4a68;line-height:1.55;}
+  .co-collect b{color:var(--navy2);}
+  .co-empty{text-align:center;padding:40px 10px;color:var(--muted);}
+  .payfast-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted2);}
+  .payfast-lock{color:var(--green);}
+
+  /* ---------- Mock PayFast modal (DEMO ONLY) ---------- */
+  .pf-overlay{position:fixed;inset:0;background:rgba(7,34,74,.62);display:none;align-items:center;justify-content:center;z-index:300;padding:20px;backdrop-filter:blur(3px);}
+  .pf-overlay.open{display:flex;}
+  .pf-modal{background:#fff;border-radius:16px;width:420px;max-width:100%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);}
+  .pf-top{background:linear-gradient(120deg,#0a2540,#123a63);color:#fff;padding:22px 26px;}
+  .pf-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.5px;}
+  .pf-brand .pf-mark{background:#e01f4a;color:#fff;font-weight:800;border-radius:7px;padding:3px 9px;font-size:16px;}
+  .pf-demo-tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 10px;border-radius:100px;}
+  .pf-body{padding:24px 26px;}
+  .pf-body .pf-row{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid #f0f4fa;}
+  .pf-body .pf-row .l{color:var(--muted);}
+  .pf-body .pf-row .v{font-weight:700;color:var(--ink);}
+  .pf-amount{font-family:'Poppins',sans-serif;font-size:30px;font-weight:700;color:var(--navy2);text-align:center;margin:18px 0 4px;}
+  .pf-amount-lbl{text-align:center;font-size:12px;color:var(--muted2);margin-bottom:18px;}
+  .pf-actions{display:flex;flex-direction:column;gap:10px;}
+  .pf-pay{background:#e01f4a;}
+  .pf-pay:hover{filter:brightness(1.05);}
+  .pf-processing{text-align:center;padding:30px 0;font-size:14px;color:var(--muted);}
+  .spinner{width:34px;height:34px;border:3px solid #e6eef8;border-top-color:var(--blue2);border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ---------- Order confirmation ---------- */
+  .oc-card{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:44px 40px;box-shadow:var(--shadow);text-align:center;}
+  .oc-ic{width:74px;height:74px;border-radius:50%;background:#e7f6ea;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:var(--green);}
+  .oc-num{display:inline-block;font-family:'Poppins',sans-serif;font-weight:700;color:var(--navy2);background:var(--surface2);border:1px solid #d9e7f7;padding:8px 18px;border-radius:100px;font-size:17px;margin:14px 0 6px;letter-spacing:.5px;}
+  .oc-items{text-align:left;margin:26px auto 0;max-width:440px;border-top:1px solid var(--line2);}
+  .oc-items .oc-l{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f4fa;font-size:14.5px;}
+  .oc-items .oc-tot{display:flex;justify-content:space-between;padding:16px 0 0;font-weight:700;font-size:17px;color:var(--navy2);}
+
+  @media (max-width:1000px){
+    .checkout-grid{grid-template-columns:1fr;}
+    .co-summary{position:static;order:-1;}
+  }
+  @media (max-width:560px){
+    .cart-panel{width:100%;max-width:100%;}
+    .oc-card{padding:32px 22px;}
+  }
 </style>
 </head>
 <body>
@@ -345,6 +441,10 @@
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary" id="navWa" target="_blank" rel="noopener"><span class="i-wa"></span> Order on WhatsApp</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h2l1.6 10.2a1.5 1.5 0 001.5 1.3h7.9a1.5 1.5 0 001.5-1.2L20 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-count hidden" id="cartCount">0</span>
+      </button>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#1466b8" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
@@ -352,6 +452,32 @@
   </div>
   <div class="drawer" id="drawer"></div>
 </header>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">R0</span></div>
+    <button class="btn btn-primary btn-block" id="cartCheckout">Checkout</button>
+    <button class="btn btn-ghost btn-block" id="cartContinue" style="margin-top:10px;">Continue shopping</button>
+  </div>
+</aside>
+
+<!-- ===================== MOCK PAYFAST MODAL (DEMO ONLY) ===================== -->
+<div class="pf-overlay" id="pfOverlay">
+  <div class="pf-modal" role="dialog" aria-modal="true" aria-label="PayFast payment (demo)">
+    <div class="pf-top">
+      <div class="pf-brand"><span class="pf-mark">P</span> PayFast</div>
+      <span class="pf-demo-tag">Demo / Sandbox — no real payment</span>
+    </div>
+    <div class="pf-body" id="pfBody"></div>
+  </div>
+</div>
 
 <main>
 
@@ -657,6 +783,55 @@
   </div>
 </section>
 
+<!-- ===================== CHECKOUT ===================== -->
+<section class="page" id="page-checkout">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="crumb">Home / Cart / Checkout</div>
+      <h1>Checkout</h1>
+      <p>Review your order, add your details and pay securely with PayFast.</p>
+    </div>
+  </div>
+  <div class="wrap section checkout-grid">
+    <div class="form-card">
+      <div id="checkoutActive">
+        <h2>Your Details</h2>
+        <p class="sub">We'll use these to confirm your order and arrange collection.</p>
+        <form id="checkoutForm" novalidate>
+          <div class="form-row">
+            <div class="field" id="co-name"><label>Full Name *</label><input name="name" placeholder="Your name"></div>
+            <div class="field" id="co-phone"><label>Phone *</label><input name="phone" placeholder="082 000 0000"></div>
+          </div>
+          <div class="field" id="co-email"><label>Email *</label><input name="email" type="email" placeholder="you@email.com"></div>
+          <div class="field"><label>Order notes (optional)</label><textarea name="notes" rows="2" placeholder="Anything we should know?"></textarea></div>
+          <div class="co-collect">
+            <span class="i-pin" style="color:var(--blue2);flex-shrink:0;"></span>
+            <div><b>Collection order.</b> Pay now and collect at our Johannesburg South facility. Need delivery instead? We'll arrange it with you on WhatsApp / email after your order.</div>
+          </div>
+          <div class="form-err" id="checkoutErr">Please complete all required fields with a valid email.</div>
+          <button type="submit" class="btn btn-primary btn-block pf-pay" style="margin-top:20px;">Pay with PayFast &nbsp;·&nbsp; <span id="checkoutBtnAmt">R0</span></button>
+          <div class="payfast-note"><span class="payfast-lock i-shield-sm">🔒</span> Secure payment via PayFast (demo mode)</div>
+        </form>
+      </div>
+    </div>
+    <div class="co-summary" id="checkoutSummary"></div>
+  </div>
+</section>
+
+<!-- ===================== ORDER CONFIRMATION ===================== -->
+<section class="page" id="page-order-confirmation">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="crumb">Home / Order Confirmed</div>
+      <h1>Order Confirmed</h1>
+      <p>Thank you for your order — here are your details.</p>
+    </div>
+  </div>
+  <div class="wrap section">
+    <div class="oc-card" id="ocCard"></div>
+  </div>
+</section>
+
 </main>
 
 <!-- ===================== FOOTER ===================== -->
@@ -714,6 +889,13 @@
     quote: WA + '?text=' + encodeURIComponent("Hi Vitality H2O, I'd like a quote for bulk / corporate water supply.")
   };
   function waProduct(label){ return WA + '?text=' + encodeURIComponent("Hi Vitality H2O, I’m interested in: " + label); }
+  var EMAIL = 'hello@vitalityh2o.co.za';
+  function emailProduct(label){
+    var subject = 'Custom order enquiry — ' + label;
+    var body = "Hi Vitality H2O,\n\nWe'd like to enquire about " + label + " for our company.\n\n"
+      + "Company name:\nQuantity required:\nBranding / label requirements:\nDelivery area:\nNeeded by (date):\n\nThank you.";
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
 
   /* ---------- Inline SVG icons ---------- */
   var svg = function(path, size, fill){
@@ -762,14 +944,17 @@
   });
 
   /* ---------- Data ---------- */
+  // NOTE: `amount` values are PLACEHOLDER prices (ZAR) for the prototype demo.
+  // Replace with the client's real price list (per size / variant) before go-live.
   var products = [
-    {title:'500ml Bottled Water', tag:'On the go', price:'Grab & go', desc:'Handy 500ml bottles for the gym, the car, lunchboxes and events — hydration wherever you are.', cta:'Order Now', photo:'assets/product-500ml.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
-    {title:'1.5L Bottled Water', tag:'Bottled', price:'Personal & desk', desc:'The everyday personal size — perfect for your desk, your bag or a day out.', cta:'Order Now', photo:'assets/product-1.5l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
-    {title:'5L Bottled Water', tag:'Bottled', price:'Everyday hydration', desc:'Convenient 5 litre bottles, perfect for daily hydration at home or the office.', cta:'Order Now', photo:'assets/product-5l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
-    {title:'10L Bottled Water', tag:'Bottled', price:'Family & small office', desc:'Ideal for families and small offices that get through more water each week.', cta:'Order Now', photo:'assets/product-10l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
-    {title:'20L Bottled Water', tag:'Most popular', price:'Best value', desc:'Our most popular size for homes and workplaces — great value, less waste.', cta:'Order Now', photo:'assets/product-20l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'500ml Bottled Water', sku:'w500', amount:10, tag:'On the go', price:'Grab & go', desc:'Handy 500ml bottles for the gym, the car, lunchboxes and events — hydration wherever you are.', cta:'Order Now', photo:'assets/product-500ml.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'1.5L Bottled Water', sku:'w1500', amount:18, tag:'Bottled', price:'Personal & desk', desc:'The everyday personal size — perfect for your desk, your bag or a day out.', cta:'Order Now', photo:'assets/product-1.5l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'5L Bottled Water', sku:'w5000', amount:30, tag:'Bottled', price:'Everyday hydration', desc:'Convenient 5 litre bottles, perfect for daily hydration at home or the office.', cta:'Order Now', photo:'assets/product-5l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'10L Bottled Water', sku:'w10000', amount:45, tag:'Bottled', price:'Family & small office', desc:'Ideal for families and small offices that get through more water each week.', cta:'Order Now', photo:'assets/product-10l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'20L Bottled Water', sku:'w20000', amount:55, tag:'Most popular', price:'Best value', desc:'Our most popular size for homes and workplaces — great value, less waste.', cta:'Order Now', photo:'assets/product-20l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
     {title:'Water Refills', tag:'Refill', price:'Bring your bottles', desc:'Bring your own bottles for quick, hygienic refills at our stainless-steel stations.', cta:'Find Out More', photo:'assets/refills.png', go:'facility'},
     {title:'Bulk Water Supply', tag:'Business', price:'For events & business', desc:'Reliable bulk supply for businesses, events, gyms and restaurants.', cta:'Request Quote', photo:'assets/bulk.png', wa:'quote'},
+    {title:'Custom 330ml Bottles', tag:'Corporate · Custom', price:'Custom-branded · by enquiry', desc:'Your own branded 330ml bottles for corporate events, conferences and gifting. Special orders arranged by email.', cta:'Enquire by Email', photo:'assets/product-330ml-corporate.png', contain:true, email:true},
     {title:'Corporate Supply', tag:'Corporate', price:'Tailored contracts', desc:'Tailored water solutions and scheduled deliveries for corporates and institutions.', cta:'Learn More', photo:'assets/corporate.png', go:'contact'}
   ];
   var features = [
@@ -811,6 +996,214 @@
   ];
   var navLabels = {home:'Home',about:'About',products:'Products','water-quality':'Water Quality',facility:'Our Facility',faqs:'FAQs',contact:'Contact'};
 
+  /* ========================================================= */
+  /*  COMMERCE — cart, checkout, orders, simulated PayFast     */
+  /*  Prototype only: state lives in localStorage; the real    */
+  /*  gateway + orders DB is Phase 2 (see notes at each seam).  */
+  /* ========================================================= */
+  function money(n){ return 'R' + Number(n||0).toLocaleString('en-ZA'); }
+
+  // Single config seam for the real PayFast integration (Phase 2).
+  // IMPORTANT: the payment signature must be generated SERVER-SIDE (the passphrase must never
+  // reach the browser) and payment confirmed via a server-side ITN webhook (notify_url).
+  // This prototype simulates that flow with the mock modal below.
+  var payfast = {
+    mode: 'sandbox',                                          // 'sandbox' | 'live'
+    merchantId: 'PLACEHOLDER',                                // TODO(Phase 2): real merchant_id
+    merchantKey: 'PLACEHOLDER',                               // TODO(Phase 2): real merchant_key
+    processUrl: 'https://sandbox.payfast.co.za/eng/process'   // live: https://www.payfast.co.za/eng/process
+  };
+
+  var productBySku = {};
+  products.forEach(function(p){ if(p.sku){ productBySku[p.sku] = p; } });
+
+  /* ---------- Cart (localStorage) ---------- */
+  var CART_KEY = 'vh2o_cart';
+  function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } }
+  function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(cartData)); }catch(e){} }
+  var cartData = loadCart();
+  var cart = {
+    add:function(sku, variant, qty){
+      variant = variant || ''; qty = qty || 1;
+      var line = null;
+      for(var i=0;i<cartData.length;i++){ if(cartData[i].sku===sku && cartData[i].variant===variant){ line = cartData[i]; break; } }
+      if(line){ line.qty += qty; } else { cartData.push({sku:sku, variant:variant, qty:qty}); }
+      saveCart(); renderCart();
+    },
+    setQty:function(i, qty){ if(!cartData[i]){ return; } if(qty<=0){ cartData.splice(i,1); } else { cartData[i].qty = qty; } saveCart(); renderCart(); },
+    remove:function(i){ cartData.splice(i,1); saveCart(); renderCart(); },
+    count:function(){ return cartData.reduce(function(s,l){ return s + l.qty; }, 0); },
+    total:function(){ return cartData.reduce(function(s,l){ var p=productBySku[l.sku]; return s + (p ? p.amount * l.qty : 0); }, 0); },
+    clear:function(){ cartData = []; saveCart(); renderCart(); }
+  };
+
+  /* ---------- Cart drawer UI ---------- */
+  var cartOverlay = document.getElementById('cartOverlay'), cartPanel = document.getElementById('cartPanel');
+  function openCart(){ cartOverlay.classList.add('open'); cartPanel.classList.add('open'); }
+  function closeCart(){ cartOverlay.classList.remove('open'); cartPanel.classList.remove('open'); }
+  function variantClass(v){ return /alkaline/i.test(v) ? ' alk' : ''; }
+  function renderCart(){
+    var count = cart.count();
+    var badge = document.getElementById('cartCount');
+    badge.textContent = count; badge.classList.toggle('hidden', count===0);
+    var body = document.getElementById('cartBody'), foot = document.getElementById('cartFoot');
+    if(!cartData.length){
+      body.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Browse our products to get started.</div>';
+      foot.style.display = 'none';
+    } else {
+      foot.style.display = 'block';
+      body.innerHTML = '';
+      cartData.forEach(function(l, i){
+        var p = productBySku[l.sku]; if(!p){ return; }
+        var row = el(
+          '<div class="cart-line">'+
+            '<div class="cart-line-main">'+
+              '<div class="cart-line-title">'+p.title+'</div>'+
+              (l.variant ? '<div class="cart-line-variant'+variantClass(l.variant)+'">'+l.variant+'</div>' : '')+
+              '<div class="cart-line-price">'+money(p.amount)+' each</div>'+
+            '</div>'+
+            '<div class="cart-line-right">'+
+              '<div class="qty"><button type="button" data-dec>−</button><span>'+l.qty+'</span><button type="button" data-inc>+</button></div>'+
+              '<div class="cart-line-total">'+money(p.amount*l.qty)+'</div>'+
+              '<button class="cart-remove" data-remove>Remove</button>'+
+            '</div>'+
+          '</div>'
+        );
+        row.querySelector('[data-inc]').addEventListener('click', function(){ cart.setQty(i, l.qty+1); });
+        row.querySelector('[data-dec]').addEventListener('click', function(){ cart.setQty(i, l.qty-1); });
+        row.querySelector('[data-remove]').addEventListener('click', function(){ cart.remove(i); });
+        body.appendChild(row);
+      });
+    }
+    document.getElementById('cartSubtotal').textContent = money(cart.total());
+    if((location.hash||'').replace('#','')==='checkout'){ renderCheckout(); }
+  }
+  document.getElementById('cartBtn').addEventListener('click', openCart);
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  cartOverlay.addEventListener('click', closeCart);
+  document.getElementById('cartContinue').addEventListener('click', function(){ closeCart(); navigate('products'); });
+  document.getElementById('cartCheckout').addEventListener('click', function(){ if(!cartData.length){ return; } closeCart(); navigate('checkout'); });
+
+  /* ---------- Checkout page ---------- */
+  function renderCheckout(){
+    var summary = document.getElementById('checkoutSummary'), active = document.getElementById('checkoutActive');
+    if(!cartData.length){
+      active.style.display = 'none';
+      summary.innerHTML = '<div class="co-empty">Your cart is empty.<br><br><button class="btn btn-primary" data-nav="products">Browse products</button></div>';
+      return;
+    }
+    active.style.display = 'block';
+    var rows = cartData.map(function(l){
+      var p = productBySku[l.sku]; if(!p){ return ''; }
+      return '<div class="co-line"><div><div class="co-name">'+p.title+' × '+l.qty+'</div>'+
+        (l.variant ? '<div class="co-meta">'+l.variant+'</div>' : '')+
+        '</div><div class="co-amt">'+money(p.amount*l.qty)+'</div></div>';
+    }).join('');
+    summary.innerHTML = '<h3>Order Summary</h3>'+ rows +
+      '<div class="co-total"><span>Total</span><span>'+money(cart.total())+'</span></div>';
+    document.getElementById('checkoutBtnAmt').textContent = money(cart.total());
+  }
+  var checkoutForm = document.getElementById('checkoutForm');
+  function markCo(id, bad){ document.getElementById(id).classList.toggle('invalid', bad); }
+  checkoutForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!cartData.length){ return; }
+    var f = checkoutForm.elements;
+    var name = f['name'].value.trim(), email = f['email'].value.trim(),
+        phone = f['phone'].value.trim(), notes = f['notes'].value.trim();
+    var emailOk = /.+@.+\..+/.test(email);
+    markCo('co-name', !name); markCo('co-email', !emailOk); markCo('co-phone', !phone);
+    var bad = !name || !emailOk || !phone;
+    document.getElementById('checkoutErr').classList.toggle('show', bad);
+    if(bad){ return; }
+    startPayfast({ name:name, email:email, phone:phone, notes:notes });
+  });
+
+  /* ---------- Orders (localStorage) ---------- */
+  var ORDERS_KEY = 'vh2o_orders', SEQ_KEY = 'vh2o_order_seq', LAST_KEY = 'vh2o_last_order';
+  function loadOrders(){ try{ return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; }catch(e){ return []; } }
+  function saveOrders(o){ try{ localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); }catch(e){} }
+  function nextOrderNo(){
+    var n = parseInt(localStorage.getItem(SEQ_KEY), 10);
+    if(isNaN(n)){ n = 1050; }
+    localStorage.setItem(SEQ_KEY, String(n+1));
+    return 'VH2O-' + n;
+  }
+  function createOrder(customer){
+    var items = cartData.map(function(l){ var p = productBySku[l.sku];
+      return { sku:l.sku, title:p?p.title:l.sku, variant:l.variant, qty:l.qty, price:p?p.amount:0 }; });
+    var order = { no:nextOrderNo(), date:new Date().toISOString(), customer:customer,
+      items:items, total:cart.total(), fulfilment:'Collection', status:'PENDING' };
+    var orders = loadOrders(); orders.push(order); saveOrders(orders);
+    return order;
+  }
+  function markPaid(no){
+    var orders = loadOrders();
+    for(var i=0;i<orders.length;i++){ if(orders[i].no===no){ orders[i].status = 'PAID'; break; } }
+    saveOrders(orders);
+  }
+
+  /* ---------- Simulated PayFast flow (DEMO) ---------- */
+  var pfOverlay = document.getElementById('pfOverlay'), pfBody = document.getElementById('pfBody');
+  function startPayfast(customer){
+    var order = createOrder(customer);
+    // NOTE(Phase 2): replace this modal with a real POST to `payfast.processUrl` — a form
+    // signed server-side (merchant_id/key, amount, item_name, m_payment_id=order.no,
+    // return_url, notify_url). Payment is then confirmed by the ITN webhook, not here.
+    pfBody.innerHTML =
+      '<div class="pf-amount">'+money(order.total)+'</div>'+
+      '<div class="pf-amount-lbl">Amount due to Vitality H₂O · Order '+order.no+'</div>'+
+      '<div class="pf-row"><span class="l">Customer</span><span class="v">'+order.customer.name+'</span></div>'+
+      '<div class="pf-row"><span class="l">Email</span><span class="v">'+order.customer.email+'</span></div>'+
+      '<div class="pf-row"><span class="l">Items</span><span class="v">'+cart.count()+'</span></div>'+
+      '<div class="pf-actions" style="margin-top:22px;">'+
+        '<button class="btn btn-primary btn-block pf-pay" id="pfPay">Complete Payment</button>'+
+        '<button class="btn btn-ghost btn-block" id="pfCancel">Cancel</button>'+
+      '</div>';
+    pfOverlay.classList.add('open');
+    document.getElementById('pfPay').addEventListener('click', function(){ completePayfast(order); });
+    document.getElementById('pfCancel').addEventListener('click', function(){ pfOverlay.classList.remove('open'); });
+  }
+  function completePayfast(order){
+    pfBody.innerHTML = '<div class="pf-processing"><div class="spinner"></div>Processing secure payment…</div>';
+    setTimeout(function(){
+      markPaid(order.no); order.status = 'PAID';
+      try{ localStorage.setItem(LAST_KEY, JSON.stringify(order)); }catch(e){}
+      cart.clear(); checkoutForm.reset();
+      ['co-name','co-email','co-phone'].forEach(function(id){ document.getElementById(id).classList.remove('invalid'); });
+      pfOverlay.classList.remove('open');
+      renderConfirmation(order);
+      navigate('order-confirmation');
+    }, 1400);
+  }
+
+  /* ---------- Order confirmation ---------- */
+  function renderConfirmation(order){
+    if(!order){ try{ order = JSON.parse(localStorage.getItem(LAST_KEY)); }catch(e){} }
+    var card = document.getElementById('ocCard');
+    if(!order){
+      card.innerHTML = '<h2 style="color:var(--navy2);">No recent order</h2>'+
+        '<p style="color:var(--muted);margin-top:10px;">Place an order to see your confirmation here.</p>'+
+        '<button class="btn btn-primary" data-nav="products" style="margin-top:20px;">Browse products</button>';
+      return;
+    }
+    var items = order.items.map(function(it){
+      return '<div class="oc-l"><span>'+it.title+(it.variant?' · '+it.variant:'')+' × '+it.qty+'</span><span>'+money(it.price*it.qty)+'</span></div>';
+    }).join('');
+    card.innerHTML =
+      '<div class="oc-ic">'+svg(P.checkSm,40)+'</div>'+
+      '<h2 style="font-size:26px;color:var(--navy2);">Payment Successful</h2>'+
+      '<div class="oc-num">'+order.no+'</div>'+
+      '<p style="color:var(--muted);margin-top:8px;line-height:1.6;">A confirmation has been sent to <b>'+order.customer.email+'</b>. '+
+        'This is a <b>collection</b> order — we\'ll be in touch to arrange pickup. Need delivery? Just message us on WhatsApp.</p>'+
+      '<div class="oc-items">'+items+
+        '<div class="oc-tot"><span>Total paid</span><span>'+money(order.total)+'</span></div></div>'+
+      '<div class="help-actions" style="margin-top:26px;justify-content:center;">'+
+        '<button class="btn btn-primary" data-nav="products">Continue shopping</button>'+
+        '<a class="btn btn-wa" href="'+waLinks.order+'" target="_blank" rel="noopener">'+svg(P.wa,18,'currentColor')+' Arrange delivery</a>'+
+      '</div>';
+  }
+
   /* ---------- Helpers ---------- */
   function el(html){ var d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
   function productMedia(p){
@@ -819,6 +1212,7 @@
     return '<div class="card-media">'+svg(p.icon,64)+'<span class="card-tag">'+p.tag+'</span></div>';
   }
   function productCard(p){
+    var priced = typeof p.amount === 'number';
     var variantHtml = '';
     if(p.variants){
       variantHtml =
@@ -830,11 +1224,20 @@
         }).join('') +
         '</div>';
     }
+    var priceHtml = priced
+      ? '<div class="card-amount">'+money(p.amount)+' <span class="sub">'+p.price+'</span></div>'
+      : '<div class="card-price">'+p.price+'</div>';
+    var qtyHtml = priced
+      ? '<div class="qty-row"><span class="qty-label">Qty</span>'+
+        '<div class="qty"><button type="button" data-dec aria-label="Decrease quantity">−</button>'+
+        '<span data-qval>1</span><button type="button" data-inc aria-label="Increase quantity">+</button></div></div>'
+      : '';
+    var btnLabel = priced ? 'Add to Cart' : p.cta;
     var c = el(
       '<div class="card">'+ productMedia(p) +
       '<div class="card-body"><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
-      '<div class="card-price">'+p.price+'</div>'+ variantHtml +
-      '<button class="btn btn-primary order-btn">'+p.cta+'</button></div></div>'
+      priceHtml + variantHtml + qtyHtml +
+      '<button class="btn btn-primary order-btn">'+btnLabel+'</button></div></div>'
     );
     var selected = p.variants ? p.variants[0] : null;
     if(p.variants){
@@ -847,8 +1250,16 @@
         });
       });
     }
+    var qty = 1, qEl = null;
+    if(priced){
+      qEl = c.querySelector('[data-qval]');
+      c.querySelector('[data-inc]').addEventListener('click', function(){ qty++; qEl.textContent = qty; });
+      c.querySelector('[data-dec]').addEventListener('click', function(){ if(qty>1){ qty--; qEl.textContent = qty; } });
+    }
     c.querySelector('.order-btn').addEventListener('click', function(){
-      if(p.wa){ window.open(waLinks[p.wa],'_blank'); }
+      if(priced){ cart.add(p.sku, selected, qty); qty=1; if(qEl){ qEl.textContent='1'; } openCart(); }
+      else if(p.email){ window.location.href = emailProduct(p.title); }
+      else if(p.wa){ window.open(waLinks[p.wa],'_blank'); }
       else if(p.go){ navigate(p.go); }
       else { window.open(waProduct(selected ? p.title+' — '+selected : p.title),'_blank'); }
     });
@@ -923,7 +1334,7 @@
   burger.addEventListener('click', function(){ toggleDrawer(); });
 
   /* ---------- Routing ---------- */
-  var pages = ['home','about','products','water-quality','facility','faqs','contact'];
+  var pages = ['home','about','products','water-quality','facility','faqs','contact','checkout','order-confirmation'];
   function setActive(page){
     // pages
     Array.prototype.forEach.call(document.querySelectorAll('.page'), function(sec){
@@ -942,6 +1353,8 @@
   function render(page, noScroll){
     setActive(page);
     toggleDrawer(false);
+    if(page==='checkout'){ renderCheckout(); }
+    if(page==='order-confirmation'){ renderConfirmation(); }
     if(!noScroll){ window.scrollTo({top:0, behavior:'smooth'}); }
   }
   function syncFromHash(){
@@ -980,6 +1393,7 @@
   });
 
   /* ---------- Init ---------- */
+  renderCart();
   syncFromHash();
 })();
 </script>
