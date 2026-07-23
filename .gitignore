@@ -1,3 +1,7 @@
+# Commercial paperwork — PRIVATE, must never reach this public repo / live site
+# (proposal, service agreement, welcome pack contain signature, banking details, pricing)
+docs/
+
 # Source / working materials — not part of the deployed website
 *.zip
 /Logo.jpeg

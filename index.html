@@ -103,6 +103,12 @@
   .card-body h3{font-size:19px;font-weight:600;color:var(--ink);}
   .card-body p{font-size:14.5px;color:var(--muted);line-height:1.55;margin-top:8px;flex:1;}
   .card-price{font-size:14px;color:var(--green);font-weight:600;margin-top:14px;}
+  .variant-row{display:flex;gap:8px;margin-top:14px;}
+  .variant-label{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted2);margin-top:16px;margin-bottom:-6px;}
+  .variant-chip{flex:1;font-family:inherit;font-size:13px;font-weight:600;padding:9px 10px;border-radius:100px;border:1.5px solid #cfe0f3;background:#fff;color:var(--muted);cursor:pointer;text-align:center;transition:border-color .18s ease,color .18s ease,background .18s ease,box-shadow .18s ease;}
+  .variant-chip:hover{border-color:var(--blue2);color:var(--blue);}
+  .variant-chip.active{background:linear-gradient(135deg,var(--blue2),var(--blue));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(20,102,184,.22);}
+  .variant-chip.active.alk{background:linear-gradient(135deg,var(--green),#2a9c3d);box-shadow:0 6px 16px rgba(53,179,74,.22);}
   .card .btn{margin-top:16px;}
 
   /* ---------- About + Why (home) ---------- */
@@ -474,7 +480,7 @@
     <div class="wrap">
       <div class="crumb">Home / Products</div>
       <h1>Products &amp; Services</h1>
-      <p>From single bottles to bulk corporate supply — purified water in the size and quantity that suits you.</p>
+      <p>From single bottles to bulk corporate supply — purified water in the size and quantity that suits you. Every bottled product comes in both our Reverse Osmosis and Alkaline ranges — just pick your type when you order.</p>
     </div>
   </div>
   <div class="wrap section" style="padding-bottom:30px;">
@@ -757,9 +763,11 @@
 
   /* ---------- Data ---------- */
   var products = [
-    {title:'5L Bottled Water', tag:'Bottled', price:'Everyday hydration', desc:'Convenient 5 litre bottles, perfect for daily hydration at home or the office.', cta:'Order Now', photo:'assets/product-5l.png', contain:true},
-    {title:'10L Bottled Water', tag:'Bottled', price:'Family & small office', desc:'Ideal for families and small offices that get through more water each week.', cta:'Order Now', photo:'assets/product-10l.png', contain:true},
-    {title:'20L Bottled Water', tag:'Most popular', price:'Best value', desc:'Our most popular size for homes and workplaces — great value, less waste.', cta:'Order Now', photo:'assets/product-20l.png', contain:true},
+    {title:'500ml Bottled Water', tag:'On the go', price:'Grab & go', desc:'Handy 500ml bottles for the gym, the car, lunchboxes and events — hydration wherever you are.', cta:'Order Now', photo:'assets/product-500ml.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'1.5L Bottled Water', tag:'Bottled', price:'Personal & desk', desc:'The everyday personal size — perfect for your desk, your bag or a day out.', cta:'Order Now', photo:'assets/product-1.5l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'5L Bottled Water', tag:'Bottled', price:'Everyday hydration', desc:'Convenient 5 litre bottles, perfect for daily hydration at home or the office.', cta:'Order Now', photo:'assets/product-5l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'10L Bottled Water', tag:'Bottled', price:'Family & small office', desc:'Ideal for families and small offices that get through more water each week.', cta:'Order Now', photo:'assets/product-10l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'20L Bottled Water', tag:'Most popular', price:'Best value', desc:'Our most popular size for homes and workplaces — great value, less waste.', cta:'Order Now', photo:'assets/product-20l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
     {title:'Water Refills', tag:'Refill', price:'Bring your bottles', desc:'Bring your own bottles for quick, hygienic refills at our stainless-steel stations.', cta:'Find Out More', photo:'assets/refills.png', go:'facility'},
     {title:'Bulk Water Supply', tag:'Business', price:'For events & business', desc:'Reliable bulk supply for businesses, events, gyms and restaurants.', cta:'Request Quote', photo:'assets/bulk.png', wa:'quote'},
     {title:'Corporate Supply', tag:'Corporate', price:'Tailored contracts', desc:'Tailored water solutions and scheduled deliveries for corporates and institutions.', cta:'Learn More', photo:'assets/corporate.png', go:'contact'}
@@ -811,16 +819,38 @@
     return '<div class="card-media">'+svg(p.icon,64)+'<span class="card-tag">'+p.tag+'</span></div>';
   }
   function productCard(p){
+    var variantHtml = '';
+    if(p.variants){
+      variantHtml =
+        '<div class="variant-label">Water type</div>' +
+        '<div class="variant-row" role="group" aria-label="Choose water type">' +
+        p.variants.map(function(v,i){
+          var alk = /alkaline/i.test(v) ? ' alk' : '';
+          return '<button type="button" class="variant-chip'+(i===0?' active':'')+alk+'" data-variant="'+v+'">'+v+'</button>';
+        }).join('') +
+        '</div>';
+    }
     var c = el(
       '<div class="card">'+ productMedia(p) +
       '<div class="card-body"><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
-      '<div class="card-price">'+p.price+'</div>'+
-      '<button class="btn btn-primary">'+p.cta+'</button></div></div>'
+      '<div class="card-price">'+p.price+'</div>'+ variantHtml +
+      '<button class="btn btn-primary order-btn">'+p.cta+'</button></div></div>'
     );
-    c.querySelector('button').addEventListener('click', function(){
+    var selected = p.variants ? p.variants[0] : null;
+    if(p.variants){
+      var chips = c.querySelectorAll('.variant-chip');
+      chips.forEach(function(chip){
+        chip.addEventListener('click', function(){
+          chips.forEach(function(x){ x.classList.remove('active'); });
+          chip.classList.add('active');
+          selected = chip.getAttribute('data-variant');
+        });
+      });
+    }
+    c.querySelector('.order-btn').addEventListener('click', function(){
       if(p.wa){ window.open(waLinks[p.wa],'_blank'); }
       else if(p.go){ navigate(p.go); }
-      else { window.open(waProduct(p.title),'_blank'); }
+      else { window.open(waProduct(selected ? p.title+' — '+selected : p.title),'_blank'); }
     });
     return c;
   }
