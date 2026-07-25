@@ -164,17 +164,17 @@
     if(localStorage.getItem(SEED_KEY)) { return; }
     var demo = [
       { no:'VH2O-1041', date:daysAgo(6,9),  customer:{name:'Thabo Mokoena', email:'thabo.m@gmail.com', phone:'082 551 2093'},
-        items:[{title:'20L Bottled Water', variant:'Reverse Osmosis', qty:4, price:55}], total:220, fulfilment:'Collection', status:'COLLECTED' },
+        items:[{title:'20L Bottled Water', qty:4, price:55}], total:220, fulfilment:'Collection', status:'COLLECTED' },
       { no:'VH2O-1042', date:daysAgo(4,14), customer:{name:'Lerato Dlamini', email:'lerato.d@outlook.com', phone:'073 220 8841'},
-        items:[{title:'5L Bottled Water', variant:'Alkaline', qty:6, price:30},{title:'500ml Bottled Water', variant:'Reverse Osmosis', qty:12, price:10}], total:300, fulfilment:'Collection', status:'PAID' },
+        items:[{title:'5L Bottled Water', qty:6, price:30},{title:'500ml Bottled Water', qty:12, price:10}], total:300, fulfilment:'Collection', status:'PAID' },
       { no:'VH2O-1043', date:daysAgo(3,11), customer:{name:'Riverside Gym', email:'orders@riversidegym.co.za', phone:'011 447 9902'},
-        items:[{title:'20L Bottled Water', variant:'Alkaline', qty:10, price:55}], total:550, fulfilment:'Collection', status:'PAID' },
+        items:[{title:'20L Bottled Water', qty:10, price:55}], total:550, fulfilment:'Collection', status:'PAID' },
       { no:'VH2O-1044', date:daysAgo(1,16), customer:{name:'Nadia Patel', email:'nadia.patel@gmail.com', phone:'084 909 1123'},
-        items:[{title:'10L Bottled Water', variant:'Reverse Osmosis', qty:3, price:45}], total:135, fulfilment:'Collection', status:'PAID' },
+        items:[{title:'10L Bottled Water', qty:3, price:45}], total:135, fulfilment:'Collection', status:'PAID' },
       { no:'VH2O-1045', date:daysAgo(0,8),  customer:{name:'Sipho Nkosi', email:'sipho.nkosi@webmail.co.za', phone:'071 665 4420'},
-        items:[{title:'1.5L Bottled Water', variant:'Alkaline', qty:8, price:18}], total:144, fulfilment:'Collection', status:'PENDING' },
+        items:[{title:'1.5L Bottled Water', qty:8, price:18}], total:144, fulfilment:'Collection', status:'PENDING' },
       { no:'VH2O-1046', date:daysAgo(0,10), customer:{name:'Thabo Mokoena', email:'thabo.m@gmail.com', phone:'082 551 2093'},
-        items:[{title:'20L Bottled Water', variant:'Reverse Osmosis', qty:2, price:55},{title:'5L Bottled Water', variant:'Reverse Osmosis', qty:2, price:30}], total:170, fulfilment:'Collection', status:'PENDING' }
+        items:[{title:'20L Bottled Water', qty:2, price:55},{title:'5L Bottled Water', qty:2, price:30}], total:170, fulfilment:'Collection', status:'PENDING' }
     ];
     var existing = loadOrders();
     // Prepend demo orders that aren't already present.
@@ -192,7 +192,7 @@
   }
   function nextStatus(s){ return s==='PENDING' ? 'PAID' : (s==='PAID' ? 'COLLECTED' : 'PENDING'); }
   function actionLabel(s){ return s==='PENDING' ? 'Mark paid' : (s==='PAID' ? 'Mark collected' : 'Reopen'); }
-  function itemsText(o){ return o.items.map(function(it){ return it.qty+'× '+it.title+(it.variant?' ('+it.variant+')':''); }).join('<br>'); }
+  function itemsText(o){ return o.items.map(function(it){ return it.qty+'× '+it.title; }).join('<br>'); }
   function fmtDate(iso){ var d=new Date(iso); return d.toLocaleDateString('en-ZA',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit',hour12:false}); }
   function isToday(iso){ var d=new Date(iso), n=new Date(); return d.toDateString()===n.toDateString(); }
 

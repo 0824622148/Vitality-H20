@@ -105,12 +105,6 @@
   .card-body h3{font-size:19px;font-weight:600;color:var(--ink);}
   .card-body p{font-size:14.5px;color:var(--muted);line-height:1.55;margin-top:8px;flex:1;}
   .card-price{font-size:14px;color:var(--green);font-weight:600;margin-top:14px;}
-  .variant-row{display:flex;gap:8px;margin-top:14px;}
-  .variant-label{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted2);margin-top:16px;margin-bottom:-6px;}
-  .variant-chip{flex:1;font-family:inherit;font-size:13px;font-weight:600;padding:9px 10px;border-radius:100px;border:1.5px solid #cfe0f3;background:#fff;color:var(--muted);cursor:pointer;text-align:center;transition:border-color .18s ease,color .18s ease,background .18s ease,box-shadow .18s ease;}
-  .variant-chip:hover{border-color:var(--blue2);color:var(--blue);}
-  .variant-chip.active{background:linear-gradient(135deg,var(--blue2),var(--blue));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(20,102,184,.22);}
-  .variant-chip.active.alk{background:linear-gradient(135deg,var(--green),#2a9c3d);box-shadow:0 6px 16px rgba(53,179,74,.22);}
   .card .btn{margin-top:16px;}
 
   /* ---------- About + Why (home) ---------- */
@@ -351,8 +345,6 @@
   .cart-line{display:flex;gap:14px;justify-content:space-between;padding:18px 0;border-bottom:1px solid #f0f4fa;}
   .cart-line-main{min-width:0;}
   .cart-line-title{font-size:15px;font-weight:700;color:var(--ink);}
-  .cart-line-variant{display:inline-block;font-size:11.5px;font-weight:700;color:var(--blue);background:var(--surface2);padding:2px 9px;border-radius:100px;margin-top:6px;}
-  .cart-line-variant.alk{color:#2a9c3d;background:#e7f6ea;}
   .cart-line-price{font-size:12.5px;color:var(--muted2);margin-top:8px;}
   .cart-line-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;}
   .cart-line-total{font-size:15px;font-weight:700;color:var(--navy2);}
@@ -523,7 +515,7 @@
         <p>We are a proudly South African company dedicated to providing purified drinking water of the highest quality to homes, businesses and corporates across Johannesburg South.</p>
         <p>Using advanced multi-stage purification technology and strict quality control, we ensure that every drop of water is clean, safe and refreshing — every single time.</p>
         <div class="stats">
-          <div class="stat"><div class="num">6-Stage</div><div class="lbl">Purification process</div></div>
+          <div class="stat"><div class="num">7-Stage</div><div class="lbl">Purification process</div></div>
           <div class="stat"><div class="num">100%</div><div class="lbl">Lab-tested batches</div></div>
           <div class="stat"><div class="num green">SANAS</div><div class="lbl">Accredited testing</div></div>
         </div>
@@ -608,7 +600,7 @@
     <div class="wrap">
       <div class="crumb">Home / Products</div>
       <h1>Products &amp; Services</h1>
-      <p>From single bottles to bulk corporate supply — purified water in the size and quantity that suits you. Every bottled product comes in both our Reverse Osmosis and Alkaline ranges — just pick your type when you order.</p>
+      <p>From single bottles to bulk corporate supply — purified water in the size and quantity that suits you. Every bottle is the same water: reverse osmosis purified, then alkaline balanced — so all you choose is the size.</p>
     </div>
   </div>
   <div class="wrap section" style="padding-bottom:30px;">
@@ -697,7 +689,7 @@
     <div class="wrap">
       <h2 class="h2 center" style="font-size:28px;">Built for Hygiene &amp; Consistency</h2>
       <div class="hygiene">
-        <div class="box"><span class="i-drop ic"></span><h3>Multi-Stage Purification</h3><p>Sediment and carbon filtration, reverse osmosis, UV and ozonation remove impurities at every stage.</p></div>
+        <div class="box"><span class="i-drop ic"></span><h3>Multi-Stage Purification</h3><p>Sediment and carbon filtration, reverse osmosis, alkaline balancing, UV and ozonation at every stage.</p></div>
         <div class="box"><span class="i-shield ic"></span><h3>Hygienic Filling</h3><p>Stainless-steel refill stations and controlled bottling areas keep every fill clean and safe.</p></div>
         <div class="box"><span class="i-badge ic green"></span><h3>Quality Controlled</h3><p>Regular monitoring and SANAS-accredited lab testing ensure consistent quality, batch after batch.</p></div>
       </div>
@@ -929,6 +921,7 @@
     ro:'<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.3"/>',
     uv:'<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
     ozone:'<circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+    alkaline:'<path d="M12 3.5c3.6 4 6 6.9 6 9.6a6 6 0 1 1-12 0c0-2.7 2.4-5.6 6-9.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13.2h5M12 10.7v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
     bottling:P.bottle
   };
 
@@ -947,13 +940,13 @@
 
   /* ---------- Data ---------- */
   // NOTE: `amount` values are PLACEHOLDER prices (ZAR) for the prototype demo.
-  // Replace with the client's real price list (per size / variant) before go-live.
+  // Replace with the client's real price list (per size) before go-live.
   var products = [
-    {title:'500ml Bottled Water', sku:'w500', amount:10, tag:'On the go', price:'Grab & go', desc:'Handy 500ml bottles for the gym, the car, lunchboxes and events — hydration wherever you are.', cta:'Order Now', photo:'assets/product-500ml.jpeg', contain:true, variants:['Reverse Osmosis','Alkaline']},
-    {title:'1.5L Bottled Water', sku:'w1500', amount:18, tag:'Bottled', price:'Personal & desk', desc:'The everyday personal size — perfect for your desk, your bag or a day out.', cta:'Order Now', photo:'assets/product-1.5l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
-    {title:'5L Bottled Water', sku:'w5000', amount:30, tag:'Bottled', price:'Everyday hydration', desc:'Convenient 5 litre bottles, perfect for daily hydration at home or the office.', cta:'Order Now', photo:'assets/product-5l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
-    {title:'10L Bottled Water', sku:'w10000', amount:45, tag:'Bottled', price:'Family & small office', desc:'Ideal for families and small offices that get through more water each week.', cta:'Order Now', photo:'assets/product-10l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
-    {title:'20L Bottled Water', sku:'w20000', amount:55, tag:'Most popular', price:'Best value', desc:'Our most popular size for homes and workplaces — great value, less waste.', cta:'Order Now', photo:'assets/product-20l.png', contain:true, variants:['Reverse Osmosis','Alkaline']},
+    {title:'500ml Bottled Water', sku:'w500', amount:10, tag:'On the go', price:'Grab & go', desc:'Handy 500ml bottles for the gym, the car, lunchboxes and events — hydration wherever you are.', cta:'Order Now', photo:'assets/product-500ml.jpeg', contain:true},
+    {title:'1.5L Bottled Water', sku:'w1500', amount:18, tag:'Bottled', price:'Personal & desk', desc:'The everyday personal size — perfect for your desk, your bag or a day out.', cta:'Order Now', photo:'assets/product-1.5l.png', contain:true},
+    {title:'5L Bottled Water', sku:'w5000', amount:30, tag:'Bottled', price:'Everyday hydration', desc:'Convenient 5 litre bottles, perfect for daily hydration at home or the office.', cta:'Order Now', photo:'assets/product-5l.png', contain:true},
+    {title:'10L Bottled Water', sku:'w10000', amount:45, tag:'Bottled', price:'Family & small office', desc:'Ideal for families and small offices that get through more water each week.', cta:'Order Now', photo:'assets/product-10l.png', contain:true},
+    {title:'20L Bottled Water', sku:'w20000', amount:55, tag:'Most popular', price:'Best value', desc:'Our most popular size for homes and workplaces — great value, less waste.', cta:'Order Now', photo:'assets/product-20l.png', contain:true},
     {title:'Water Refills', tag:'Refill', price:'Bring your bottles', desc:'Bring your own bottles for quick, hygienic refills at our stainless-steel stations.', cta:'Find Out More', photo:'assets/refills.png', go:'facility'},
     {title:'Bulk Water Supply', tag:'Business', price:'For events & business', desc:'Reliable bulk supply for businesses, events, gyms and restaurants.', cta:'Request Quote', photo:'assets/bulk.png', wa:'quote'},
     {title:'Custom 330ml Bottles', tag:'Corporate · Custom', price:'Custom-branded · by enquiry', desc:'Your own branded 330ml bottles for corporate events, conferences and gifting. Special orders arranged by email.', cta:'Enquire by Email', photo:'assets/product-330ml-corporate.png', contain:true, email:true},
@@ -967,7 +960,8 @@
   var whyChoose = ['Professionally Purified','Regular Laboratory Testing','Hygienic Filling Facility','Fast & Reliable Delivery','Affordable Pricing','Consistent Supply','Excellent Customer Service','Trusted by Many'];
   var process = [
     {t:'Raw Water Intake', icon:stepIcons.intake},{t:'Filtration', icon:stepIcons.filter},
-    {t:'Reverse Osmosis', icon:stepIcons.ro},{t:'UV Sterilisation', icon:stepIcons.uv},
+    {t:'Reverse Osmosis', icon:stepIcons.ro},{t:'Alkaline Balancing', icon:stepIcons.alkaline},
+    {t:'UV Sterilisation', icon:stepIcons.uv},
     {t:'Ozonation', icon:stepIcons.ozone},{t:'Bottling', icon:stepIcons.bottling}
   ];
   var qualityRows = [
@@ -1021,15 +1015,29 @@
 
   /* ---------- Cart (localStorage) ---------- */
   var CART_KEY = 'vh2o_cart';
-  function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } }
+  // Carts saved before RO/Alkaline were merged into one product still carry a
+  // `variant`, and may hold the same sku twice. Drop it and fold the lines together.
+  function loadCart(){
+    var raw;
+    try{ raw = JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; }
+    if(!Array.isArray(raw)){ return []; }
+    var out = [], bySku = {};
+    raw.forEach(function(l){
+      if(!l || !l.sku){ return; }
+      var qty = l.qty || 1;
+      if(bySku[l.sku]){ bySku[l.sku].qty += qty; }
+      else { bySku[l.sku] = {sku:l.sku, qty:qty}; out.push(bySku[l.sku]); }
+    });
+    return out;
+  }
   function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(cartData)); }catch(e){} }
   var cartData = loadCart();
   var cart = {
-    add:function(sku, variant, qty){
-      variant = variant || ''; qty = qty || 1;
+    add:function(sku, qty){
+      qty = qty || 1;
       var line = null;
-      for(var i=0;i<cartData.length;i++){ if(cartData[i].sku===sku && cartData[i].variant===variant){ line = cartData[i]; break; } }
-      if(line){ line.qty += qty; } else { cartData.push({sku:sku, variant:variant, qty:qty}); }
+      for(var i=0;i<cartData.length;i++){ if(cartData[i].sku===sku){ line = cartData[i]; break; } }
+      if(line){ line.qty += qty; } else { cartData.push({sku:sku, qty:qty}); }
       saveCart(); renderCart();
     },
     setQty:function(i, qty){ if(!cartData[i]){ return; } if(qty<=0){ cartData.splice(i,1); } else { cartData[i].qty = qty; } saveCart(); renderCart(); },
@@ -1043,7 +1051,6 @@
   var cartOverlay = document.getElementById('cartOverlay'), cartPanel = document.getElementById('cartPanel');
   function openCart(){ cartOverlay.classList.add('open'); cartPanel.classList.add('open'); }
   function closeCart(){ cartOverlay.classList.remove('open'); cartPanel.classList.remove('open'); }
-  function variantClass(v){ return /alkaline/i.test(v) ? ' alk' : ''; }
   function renderCart(){
     var count = cart.count();
     var badge = document.getElementById('cartCount');
@@ -1061,7 +1068,6 @@
           '<div class="cart-line">'+
             '<div class="cart-line-main">'+
               '<div class="cart-line-title">'+p.title+'</div>'+
-              (l.variant ? '<div class="cart-line-variant'+variantClass(l.variant)+'">'+l.variant+'</div>' : '')+
               '<div class="cart-line-price">'+money(p.amount)+' each</div>'+
             '</div>'+
             '<div class="cart-line-right">'+
@@ -1098,7 +1104,6 @@
     var rows = cartData.map(function(l){
       var p = productBySku[l.sku]; if(!p){ return ''; }
       return '<div class="co-line"><div><div class="co-name">'+p.title+' × '+l.qty+'</div>'+
-        (l.variant ? '<div class="co-meta">'+l.variant+'</div>' : '')+
         '</div><div class="co-amt">'+money(p.amount*l.qty)+'</div></div>';
     }).join('');
     summary.innerHTML = '<h3>Order Summary</h3>'+ rows +
@@ -1133,7 +1138,7 @@
   }
   function createOrder(customer){
     var items = cartData.map(function(l){ var p = productBySku[l.sku];
-      return { sku:l.sku, title:p?p.title:l.sku, variant:l.variant, qty:l.qty, price:p?p.amount:0 }; });
+      return { sku:l.sku, title:p?p.title:l.sku, qty:l.qty, price:p?p.amount:0 }; });
     var order = { no:nextOrderNo(), date:new Date().toISOString(), customer:customer,
       items:items, total:cart.total(), fulfilment:'Collection', status:'PENDING' };
     var orders = loadOrders(); orders.push(order); saveOrders(orders);
@@ -1190,7 +1195,7 @@
       return;
     }
     var items = order.items.map(function(it){
-      return '<div class="oc-l"><span>'+it.title+(it.variant?' · '+it.variant:'')+' × '+it.qty+'</span><span>'+money(it.price*it.qty)+'</span></div>';
+      return '<div class="oc-l"><span>'+it.title+' × '+it.qty+'</span><span>'+money(it.price*it.qty)+'</span></div>';
     }).join('');
     card.innerHTML =
       '<div class="oc-ic">'+svg(P.checkSm,40)+'</div>'+
@@ -1215,17 +1220,6 @@
   }
   function productCard(p){
     var priced = typeof p.amount === 'number';
-    var variantHtml = '';
-    if(p.variants){
-      variantHtml =
-        '<div class="variant-label">Water type</div>' +
-        '<div class="variant-row" role="group" aria-label="Choose water type">' +
-        p.variants.map(function(v,i){
-          var alk = /alkaline/i.test(v) ? ' alk' : '';
-          return '<button type="button" class="variant-chip'+(i===0?' active':'')+alk+'" data-variant="'+v+'">'+v+'</button>';
-        }).join('') +
-        '</div>';
-    }
     var priceHtml = priced
       ? '<div class="card-amount">'+money(p.amount)+' <span class="sub">'+p.price+'</span></div>'
       : '<div class="card-price">'+p.price+'</div>';
@@ -1238,20 +1232,9 @@
     var c = el(
       '<div class="card">'+ productMedia(p) +
       '<div class="card-body"><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
-      priceHtml + variantHtml + qtyHtml +
+      priceHtml + qtyHtml +
       '<button class="btn btn-primary order-btn">'+btnLabel+'</button></div></div>'
     );
-    var selected = p.variants ? p.variants[0] : null;
-    if(p.variants){
-      var chips = c.querySelectorAll('.variant-chip');
-      chips.forEach(function(chip){
-        chip.addEventListener('click', function(){
-          chips.forEach(function(x){ x.classList.remove('active'); });
-          chip.classList.add('active');
-          selected = chip.getAttribute('data-variant');
-        });
-      });
-    }
     var qty = 1, qEl = null;
     if(priced){
       qEl = c.querySelector('[data-qval]');
@@ -1259,11 +1242,11 @@
       c.querySelector('[data-dec]').addEventListener('click', function(){ if(qty>1){ qty--; qEl.textContent = qty; } });
     }
     c.querySelector('.order-btn').addEventListener('click', function(){
-      if(priced){ cart.add(p.sku, selected, qty); qty=1; if(qEl){ qEl.textContent='1'; } openCart(); }
+      if(priced){ cart.add(p.sku, qty); qty=1; if(qEl){ qEl.textContent='1'; } openCart(); }
       else if(p.email){ window.location.href = emailProduct(p.title); }
       else if(p.wa){ window.open(waLinks[p.wa],'_blank'); }
       else if(p.go){ navigate(p.go); }
-      else { window.open(waProduct(selected ? p.title+' — '+selected : p.title),'_blank'); }
+      else { window.open(waProduct(p.title),'_blank'); }
     });
     return c;
   }
