@@ -3,11 +3,13 @@
 A working prototype website for **Vitality H₂O**, a purified drinking-water supplier serving homes,
 businesses and corporates across Johannesburg South. *Refresh. Recharge. Revive.*
 
-## Live preview
+## Live site
+
+**https://vitalityh2o.co.za**
 
 The site is a single, self-contained `index.html` (inline CSS + vanilla JS — no build step, no
-dependencies). To view it, either open `index.html` directly in a browser, or enable **GitHub Pages**
-(Settings → Pages → Deploy from branch → `main` / root).
+dependencies). It is published by **GitHub Pages** from `main` / root, served on the custom domain
+declared in `CNAME`. To work on it locally, just open `index.html` in a browser.
 
 ## What's included
 
