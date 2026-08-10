@@ -151,10 +151,17 @@
 (function(){
   "use strict";
 
-  var ORDERS_KEY = 'vh2o_orders', SEQ_KEY = 'vh2o_order_seq', SEED_KEY = 'vh2o_seeded';
+  // SEED_KEY is versioned: bump it whenever the demo orders change so browsers that
+  // already seeded an older set pick the new one up (v2 = live price list).
+  var ORDERS_KEY = 'vh2o_orders', SEQ_KEY = 'vh2o_order_seq', SEED_KEY = 'vh2o_seeded_v2';
   var PASSCODE = '1234'; // DEMO ONLY — replace with real auth in production.
 
-  function money(n){ return 'R' + Number(n||0).toLocaleString('en-ZA'); }
+  // Keep in step with money() in index.html — toLocaleString('en-ZA') renders a comma
+  // decimal separator and pads nothing, which mangles prices carrying cents.
+  function money(n){
+    var parts = (Math.round(Number(n||0)*100)/100).toFixed(2).split('.');
+    return 'R' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ') + '.' + parts[1];
+  }
   function loadOrders(){ try{ return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; }catch(e){ return []; } }
   function saveOrders(o){ try{ localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); }catch(e){} }
 
@@ -162,24 +169,28 @@
   function daysAgo(d, h){ var t = new Date(); t.setDate(t.getDate()-d); if(h!=null){ t.setHours(h,15,0,0); } return t.toISOString(); }
   function seed(){
     if(localStorage.getItem(SEED_KEY)) { return; }
+    // Totals below are the sum of qty × price per line, at the live price list.
+    // VH2O-1043 is deliberately a bulk order (24 × 20L at the R130 tier).
     var demo = [
       { no:'VH2O-1041', date:daysAgo(6,9),  customer:{name:'Thabo Mokoena', email:'thabo.m@gmail.com', phone:'082 551 2093'},
-        items:[{title:'20L Bottled Water', qty:4, price:55}], total:220, fulfilment:'Collection', status:'COLLECTED' },
+        items:[{title:'20L Bottled Water', qty:4, price:150}], total:600, fulfilment:'Collection', status:'COLLECTED' },
       { no:'VH2O-1042', date:daysAgo(4,14), customer:{name:'Lerato Dlamini', email:'lerato.d@outlook.com', phone:'073 220 8841'},
-        items:[{title:'5L Bottled Water', qty:6, price:30},{title:'500ml Bottled Water', qty:12, price:10}], total:300, fulfilment:'Collection', status:'PAID' },
+        items:[{title:'5L Bottled Water', qty:6, price:15},{title:'500ml Bottled Water', qty:12, price:4.50}], total:144, fulfilment:'Collection', status:'PAID' },
       { no:'VH2O-1043', date:daysAgo(3,11), customer:{name:'Riverside Gym', email:'orders@riversidegym.co.za', phone:'011 447 9902'},
-        items:[{title:'20L Bottled Water', qty:10, price:55}], total:550, fulfilment:'Collection', status:'PAID' },
+        items:[{title:'20L Bottled Water', qty:24, price:130, bulk:true}], total:3120, fulfilment:'Collection', status:'PAID' },
       { no:'VH2O-1044', date:daysAgo(1,16), customer:{name:'Nadia Patel', email:'nadia.patel@gmail.com', phone:'084 909 1123'},
-        items:[{title:'10L Bottled Water', qty:3, price:45}], total:135, fulfilment:'Collection', status:'PAID' },
+        items:[{title:'10L Bottled Water', qty:3, price:20}], total:60, fulfilment:'Collection', status:'PAID' },
       { no:'VH2O-1045', date:daysAgo(0,8),  customer:{name:'Sipho Nkosi', email:'sipho.nkosi@webmail.co.za', phone:'071 665 4420'},
-        items:[{title:'1.5L Bottled Water', qty:8, price:18}], total:144, fulfilment:'Collection', status:'PENDING' },
+        items:[{title:'1.5L Bottled Water', qty:8, price:7.50},{title:'Alkaline 500ml', qty:6, price:5.50}], total:93, fulfilment:'Collection', status:'PENDING' },
       { no:'VH2O-1046', date:daysAgo(0,10), customer:{name:'Thabo Mokoena', email:'thabo.m@gmail.com', phone:'082 551 2093'},
-        items:[{title:'20L Bottled Water', qty:2, price:55},{title:'5L Bottled Water', qty:2, price:30}], total:170, fulfilment:'Collection', status:'PENDING' }
+        items:[{title:'20L Bottled Water', qty:2, price:150},{title:'5L Bottled Water', qty:2, price:15}], total:330, fulfilment:'Collection', status:'PENDING' }
     ];
     var existing = loadOrders();
-    // Prepend demo orders that aren't already present.
-    var nums = {}; existing.forEach(function(o){ nums[o.no]=1; });
-    demo.forEach(function(o){ if(!nums[o.no]){ existing.push(o); } });
+    // Drop any earlier-seeded copies of these demo orders (they carry retired prices),
+    // then re-add at current pricing. Real orders start at VH2O-1050 and are untouched.
+    var demoNos = {}; demo.forEach(function(o){ demoNos[o.no]=1; });
+    existing = existing.filter(function(o){ return !demoNos[o.no]; });
+    demo.forEach(function(o){ existing.push(o); });
     saveOrders(existing);
     if(!localStorage.getItem(SEQ_KEY)){ localStorage.setItem(SEQ_KEY, '1050'); }
     localStorage.setItem(SEED_KEY, '1');

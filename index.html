@@ -12,6 +12,7 @@
   :root{
     --navy:#072a5e; --navy2:#0c3c7c; --blue:#1466b8; --blue2:#1b7fce; --sky:#38b6f0;
     --green:#35b34a; --wa:#25d366; --ink:#16233d; --muted:#5b6b86; --muted2:#6b7891;
+    --alk:#5b21a8; --alk2:#8b3fd6; /* alkaline range accent — matches the bottle label */
     --line:#e6eef8; --line2:#e8eef7; --surface:#f5f9fd; --surface2:#eef4fb;
     --shadow:0 6px 22px rgba(12,60,124,.05); --shadow-lg:0 22px 60px rgba(12,60,124,.14);
     --radius:16px; --maxw:1240px;
@@ -92,6 +93,15 @@
 
   /* ---------- Products ---------- */
   .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  /* Range sub-heading — groups a set of cards (e.g. Alkaline) under its own
+     title inside the wider Products & Services section. */
+  .range-head{text-align:center;margin:72px 0 40px;}
+  .range-head.first{margin-top:0;}
+  .range-head h3{font-size:28px;font-weight:700;color:var(--navy2);letter-spacing:-.4px;}
+  .range-head p{max-width:640px;margin:12px auto 0;}
+  /* alkaline range carries the purple label accent; the RO range keeps the house blue */
+  .range-head.alk .underline{background:linear-gradient(90deg,var(--alk),var(--alk2));}
+  .range-head.alk + .product-grid .card-tag{color:var(--alk);}
   .card{background:#fff;border:1px solid #e9eff7;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
   .card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(12,60,124,.14);border-color:#cfe0f3;}
   .card-media{height:200px;position:relative;overflow:hidden;background:linear-gradient(160deg,#eaf4fd,#d3e8f8);display:flex;align-items:center;justify-content:center;color:#6ba9df;}
@@ -306,6 +316,8 @@
     .hero p{font-size:17px;}
     .page-hero h1{font-size:32px;overflow-wrap:break-word;}
     .h2,.about-grid h2{font-size:27px;}
+    .range-head{margin-top:52px;}
+    .range-head h3{font-size:24px;}
     .section{padding-top:56px;padding-bottom:56px;}
     .hero-cta .btn,.help-actions .btn{width:100%;}
     .stats{gap:22px;}
@@ -319,6 +331,9 @@
   /* ---------- Cart / Checkout (prototype e-commerce) ---------- */
   .card-amount{font-family:'Poppins',sans-serif;font-size:23px;font-weight:700;color:var(--navy2);margin-top:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
   .card-amount .sub{font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;color:var(--muted2);}
+  .card-bulk{font-size:12.5px;color:var(--muted2);margin-top:7px;line-height:1.45;}
+  .card-bulk b{color:var(--green);font-weight:700;}
+  .bulk-pill{display:inline-block;background:rgba(53,179,74,.12);color:var(--green);font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:100px;vertical-align:middle;}
   .qty-row{display:flex;align-items:center;gap:12px;margin-top:16px;}
   .qty-row .qty-label{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted2);}
   .qty{display:inline-flex;align-items:center;border:1.5px solid #cfe0f3;border-radius:9px;overflow:hidden;background:#fff;}
@@ -456,7 +471,7 @@
   </div>
   <div class="cart-body" id="cartBody"></div>
   <div class="cart-foot" id="cartFoot">
-    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">R0</span></div>
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">R0.00</span></div>
     <button class="btn btn-primary btn-block" id="cartCheckout">Checkout</button>
     <button class="btn btn-ghost btn-block" id="cartContinue" style="margin-top:10px;">Continue shopping</button>
   </div>
@@ -503,6 +518,20 @@
     <div class="center" style="margin-bottom:46px;">
       <h2 class="h2">Our Products &amp; Services</h2>
       <div class="underline"></div>
+    </div>
+    <!-- alkaline range -->
+    <div class="range-head alk first">
+      <h3>Alkaline Water</h3>
+      <div class="underline"></div>
+      <p class="lead">The same reverse osmosis purified water, mineral-enhanced to pH 10+ — replenishing minerals, a smooth clean taste and daily wellness in three convenient sizes.</p>
+    </div>
+    <div class="product-grid" id="homeAlkaline"></div>
+
+    <!-- RO / bottled range + services -->
+    <div class="range-head">
+      <h3>RO Purified Water</h3>
+      <div class="underline"></div>
+      <p class="lead">Our everyday purified water in five sizes, from 500ml to 20L — plus refills, bulk supply and corporate options.</p>
     </div>
     <div class="product-grid" id="homeProducts"></div>
   </div>
@@ -600,10 +629,24 @@
     <div class="wrap">
       <div class="crumb">Home / Products</div>
       <h1>Products &amp; Services</h1>
-      <p>From single bottles to bulk corporate supply — purified water in the size and quantity that suits you. Every bottle is the same water: reverse osmosis purified, then alkaline balanced — so all you choose is the size.</p>
+      <p>From single bottles to bulk corporate supply — purified water in the size and quantity that suits you. Every bottle starts the same way: reverse osmosis purified and alkaline balanced. Start with our pH 10+ Alkaline range for enhanced hydration, or choose your size from the everyday RO purified range.</p>
     </div>
   </div>
   <div class="wrap section" style="padding-bottom:30px;">
+    <!-- alkaline range -->
+    <div class="range-head alk first">
+      <h3>Alkaline Water</h3>
+      <div class="underline"></div>
+      <p class="lead">Mineral-enhanced to pH 10+ for replenishing minerals, a smooth clean taste and daily wellness — available in 500ml, 1.5L and 5L.</p>
+    </div>
+    <div class="product-grid" id="alkalinePage"></div>
+
+    <!-- RO / bottled range + services -->
+    <div class="range-head">
+      <h3>RO Purified Water</h3>
+      <div class="underline"></div>
+      <p class="lead">Our everyday purified water in five sizes, from 500ml to 20L — plus refills, bulk supply and corporate options.</p>
+    </div>
     <div class="product-grid" id="productsPage"></div>
   </div>
   <div class="section" style="background:var(--surface);margin-top:20px;">
@@ -737,7 +780,7 @@
       <div class="contact-list">
         <a class="cline wa" data-wa="order" target="_blank" rel="noopener"><span class="ic wa i-wa"></span><div><div class="t">WhatsApp</div><div class="v">082 123 4567</div></div></a>
         <a class="cline blue" href="tel:0821234567"><span class="ic blue i-phone"></span><div><div class="t">Phone</div><div class="v">082 123 4567</div></div></a>
-        <a class="cline blue" href="mailto:hello@vitalityh2o.co.za"><span class="ic blue i-mail"></span><div><div class="t">Email</div><div class="v">hello@vitalityh2o.co.za</div></div></a>
+        <a class="cline blue" href="mailto:vitality@vitalityh2o.co.za"><span class="ic blue i-mail"></span><div><div class="t">Email</div><div class="v">vitality@vitalityh2o.co.za</div></div></a>
         <div class="cline"><span class="ic green i-pin"></span><div><div class="t">Location</div><div class="v">Johannesburg South, Gauteng</div></div></div>
         <div class="cline"><span class="ic grey i-clock"></span><div><div class="t">Business Hours</div><div class="v">Mon–Fri 08:00–17:00 · Sat 08:00–13:00</div></div></div>
       </div>
@@ -803,7 +846,7 @@
             <div><b>Collection order.</b> Pay now and collect at our Johannesburg South facility. Need delivery instead? We'll arrange it with you on WhatsApp / email after your order.</div>
           </div>
           <div class="form-err" id="checkoutErr">Please complete all required fields with a valid email.</div>
-          <button type="submit" class="btn btn-primary btn-block pf-pay" style="margin-top:20px;">Pay with PayFast &nbsp;·&nbsp; <span id="checkoutBtnAmt">R0</span></button>
+          <button type="submit" class="btn btn-primary btn-block pf-pay" style="margin-top:20px;">Pay with PayFast &nbsp;·&nbsp; <span id="checkoutBtnAmt">R0.00</span></button>
           <div class="payfast-note"><span class="payfast-lock i-shield-sm">🔒</span> Secure payment via PayFast (demo mode)</div>
         </form>
       </div>
@@ -860,7 +903,7 @@
       <h4>Get in Touch</h4>
       <div class="footer-contact">
         <div><span class="i-wa" style="color:var(--wa);"></span> 082 123 4567</div>
-        <div><span class="i-mail" style="color:#5f9be0;"></span> hello@vitalityh2o.co.za</div>
+        <div><span class="i-mail" style="color:#5f9be0;"></span> vitality@vitalityh2o.co.za</div>
         <div><span class="i-pin" style="color:#5f9be0;"></span> Johannesburg South</div>
       </div>
       <a class="btn btn-wa" data-wa="order" target="_blank" rel="noopener" style="margin-top:18px;padding:11px 18px;font-size:14px;"><span class="i-wa"></span> Order Now</a>
@@ -883,7 +926,7 @@
     quote: WA + '?text=' + encodeURIComponent("Hi Vitality H2O, I'd like a quote for bulk / corporate water supply.")
   };
   function waProduct(label){ return WA + '?text=' + encodeURIComponent("Hi Vitality H2O, I’m interested in: " + label); }
-  var EMAIL = 'hello@vitalityh2o.co.za';
+  var EMAIL = 'vitality@vitalityh2o.co.za';
   function emailProduct(label){
     var subject = 'Custom order enquiry — ' + label;
     var body = "Hi Vitality H2O,\n\nWe'd like to enquire about " + label + " for our company.\n\n"
@@ -939,18 +982,25 @@
   });
 
   /* ---------- Data ---------- */
-  // NOTE: `amount` values are PLACEHOLDER prices (ZAR) for the prototype demo.
-  // Replace with the client's real price list (per size) before go-live.
+  // Prices are ZAR, incl. the client's supplied bulk tiers. `bulk.min` is the quantity on a
+  // single cart line at which `bulk.amount` takes over; `bulk.batch` is the case size orders
+  // are packed in. See unitPrice()/lineTotal() for how the tier is applied.
   var products = [
-    {title:'500ml Bottled Water', sku:'w500', amount:10, tag:'On the go', price:'Grab & go', desc:'Handy 500ml bottles for the gym, the car, lunchboxes and events — hydration wherever you are.', cta:'Order Now', photo:'assets/product-500ml.jpeg', contain:true},
-    {title:'1.5L Bottled Water', sku:'w1500', amount:18, tag:'Bottled', price:'Personal & desk', desc:'The everyday personal size — perfect for your desk, your bag or a day out.', cta:'Order Now', photo:'assets/product-1.5l.png', contain:true},
-    {title:'5L Bottled Water', sku:'w5000', amount:30, tag:'Bottled', price:'Everyday hydration', desc:'Convenient 5 litre bottles, perfect for daily hydration at home or the office.', cta:'Order Now', photo:'assets/product-5l.png', contain:true},
-    {title:'10L Bottled Water', sku:'w10000', amount:45, tag:'Bottled', price:'Family & small office', desc:'Ideal for families and small offices that get through more water each week.', cta:'Order Now', photo:'assets/product-10l.png', contain:true},
-    {title:'20L Bottled Water', sku:'w20000', amount:55, tag:'Most popular', price:'Best value', desc:'Our most popular size for homes and workplaces — great value, less waste.', cta:'Order Now', photo:'assets/product-20l.png', contain:true},
+    {title:'500ml Bottled Water', sku:'w500', amount:4.50, bulk:{amount:3.50, min:96, batch:24}, tag:'On the go', price:'Grab & go', desc:'Handy 500ml bottles for the gym, the car, lunchboxes and events — hydration wherever you are.', photo:'assets/products/ro/500ml.jpeg', contain:true},
+    {title:'1.5L Bottled Water', sku:'w1500', amount:7.50, bulk:{amount:4.50, min:96, batch:24}, tag:'Bottled', price:'Personal & desk', desc:'The everyday personal size — perfect for your desk, your bag or a day out.', photo:'assets/products/ro/1-5l.png', contain:true},
+    {title:'5L Bottled Water', sku:'w5000', amount:15.00, bulk:{amount:11.50, min:24, batch:24}, tag:'Bottled', price:'Everyday hydration', desc:'Convenient 5 litre bottles, perfect for daily hydration at home or the office.', photo:'assets/products/ro/5l.png', contain:true},
+    {title:'10L Bottled Water', sku:'w10000', amount:20.00, bulk:{amount:17.00, min:24, batch:24}, tag:'Bottled', price:'Family & small office', desc:'Ideal for families and small offices that get through more water each week.', photo:'assets/products/ro/10l.png', contain:true},
+    {title:'20L Bottled Water', sku:'w20000', amount:150.00, bulk:{amount:130.00, min:24, batch:24}, tag:'Most popular', price:'Bottle included', desc:'Our most popular size for homes and workplaces. Price includes the returnable 20L bottle — top up any time at our refill stations.', photo:'assets/products/ro/20l.png', contain:true},
     {title:'Water Refills', tag:'Refill', price:'Bring your bottles', desc:'Bring your own bottles for quick, hygienic refills at our stainless-steel stations.', cta:'Find Out More', photo:'assets/refills.png', go:'facility'},
     {title:'Bulk Water Supply', tag:'Business', price:'For events & business', desc:'Reliable bulk supply for businesses, events, gyms and restaurants.', cta:'Request Quote', photo:'assets/bulk.png', wa:'quote'},
     {title:'Custom 330ml Bottles', tag:'Corporate · Custom', price:'Custom-branded · by enquiry', desc:'Your own branded 330ml bottles for corporate events, conferences and gifting. Special orders arranged by email.', cta:'Enquire by Email', photo:'assets/product-330ml-corporate.png', contain:true, email:true},
     {title:'Corporate Supply', tag:'Corporate', price:'Tailored contracts', desc:'Tailored water solutions and scheduled deliveries for corporates and institutions.', cta:'Learn More', photo:'assets/corporate.png', go:'contact'}
+  ];
+  // Alkaline range — pH 10+ enhanced hydration, sold alongside the standard bottled range.
+  var alkalineProducts = [
+    {title:'Alkaline 500ml', sku:'a500', amount:5.50, bulk:{amount:4.50, min:96, batch:24}, tag:'pH 10+', price:'Grab & go', desc:'Handy 500ml alkaline bottles for the gym, the car and on-the-go wellness — replenishing minerals and a smooth, clean taste.', photo:'assets/products/alkaline/500ml.png', contain:true},
+    {title:'Alkaline 1.5L', sku:'a1500', amount:8.50, bulk:{amount:7.50, min:96, batch:24}, tag:'pH 10+', price:'Personal & desk', desc:'The everyday personal alkaline size — ideal for your desk, your gym bag or a full day of enhanced hydration.', photo:'assets/products/alkaline/1-5l.png', contain:true},
+    {title:'Alkaline 5L', sku:'a5000', amount:18.00, bulk:{amount:15.00, min:24, batch:24}, tag:'pH 10+', price:'Household favourite', desc:'A 5 litre alkaline bottle with a carry handle — enhanced hydration for the whole household, every day.', photo:'assets/products/alkaline/5l.png', contain:true}
   ];
   var features = [
     {icon:P.flask,label:'Laboratory Tested'},{icon:P.drop,label:'Multi-Stage Purification'},
@@ -997,7 +1047,19 @@
   /*  Prototype only: state lives in localStorage; the real    */
   /*  gateway + orders DB is Phase 2 (see notes at each seam).  */
   /* ========================================================= */
-  function money(n){ return 'R' + Number(n||0).toLocaleString('en-ZA'); }
+  // NB: don't use toLocaleString('en-ZA') here — it renders a comma decimal separator
+  // and pads nothing, so R4.50 comes out as "R4,5". Prices carry cents, so format explicitly.
+  function money(n){
+    var parts = (Math.round(Number(n||0)*100)/100).toFixed(2).split('.');
+    return 'R' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ') + '.' + parts[1];
+  }
+
+  // Two-tier pricing: each priced product may carry a `bulk` tier that takes over
+  // once a single cart line reaches `bulk.min`. Every price calculation goes through
+  // these two helpers so the rule lives in exactly one place.
+  function unitPrice(p, qty){ return (p && p.bulk && qty >= p.bulk.min) ? p.bulk.amount : (p ? p.amount : 0); }
+  function lineTotal(p, qty){ return unitPrice(p, qty) * qty; }
+  function isBulk(p, qty){ return !!(p && p.bulk && qty >= p.bulk.min); }
 
   // Single config seam for the real PayFast integration (Phase 2).
   // IMPORTANT: the payment signature must be generated SERVER-SIDE (the passphrase must never
@@ -1011,7 +1073,7 @@
   };
 
   var productBySku = {};
-  products.forEach(function(p){ if(p.sku){ productBySku[p.sku] = p; } });
+  products.concat(alkalineProducts).forEach(function(p){ if(p.sku){ productBySku[p.sku] = p; } });
 
   /* ---------- Cart (localStorage) ---------- */
   var CART_KEY = 'vh2o_cart';
@@ -1043,7 +1105,7 @@
     setQty:function(i, qty){ if(!cartData[i]){ return; } if(qty<=0){ cartData.splice(i,1); } else { cartData[i].qty = qty; } saveCart(); renderCart(); },
     remove:function(i){ cartData.splice(i,1); saveCart(); renderCart(); },
     count:function(){ return cartData.reduce(function(s,l){ return s + l.qty; }, 0); },
-    total:function(){ return cartData.reduce(function(s,l){ var p=productBySku[l.sku]; return s + (p ? p.amount * l.qty : 0); }, 0); },
+    total:function(){ return cartData.reduce(function(s,l){ var p=productBySku[l.sku]; return s + (p ? lineTotal(p, l.qty) : 0); }, 0); },
     clear:function(){ cartData = []; saveCart(); renderCart(); }
   };
 
@@ -1064,15 +1126,16 @@
       body.innerHTML = '';
       cartData.forEach(function(l, i){
         var p = productBySku[l.sku]; if(!p){ return; }
+        var bulkPill = isBulk(p, l.qty) ? ' <span class="bulk-pill">Bulk</span>' : '';
         var row = el(
           '<div class="cart-line">'+
             '<div class="cart-line-main">'+
               '<div class="cart-line-title">'+p.title+'</div>'+
-              '<div class="cart-line-price">'+money(p.amount)+' each</div>'+
+              '<div class="cart-line-price">'+money(unitPrice(p, l.qty))+' each'+bulkPill+'</div>'+
             '</div>'+
             '<div class="cart-line-right">'+
               '<div class="qty"><button type="button" data-dec>−</button><span>'+l.qty+'</span><button type="button" data-inc>+</button></div>'+
-              '<div class="cart-line-total">'+money(p.amount*l.qty)+'</div>'+
+              '<div class="cart-line-total">'+money(lineTotal(p, l.qty))+'</div>'+
               '<button class="cart-remove" data-remove>Remove</button>'+
             '</div>'+
           '</div>'
@@ -1103,8 +1166,10 @@
     active.style.display = 'block';
     var rows = cartData.map(function(l){
       var p = productBySku[l.sku]; if(!p){ return ''; }
+      var meta = money(unitPrice(p, l.qty)) + ' each' + (isBulk(p, l.qty) ? ' · bulk price applied' : '');
       return '<div class="co-line"><div><div class="co-name">'+p.title+' × '+l.qty+'</div>'+
-        '</div><div class="co-amt">'+money(p.amount*l.qty)+'</div></div>';
+        '<div class="co-meta">'+meta+'</div>'+
+        '</div><div class="co-amt">'+money(lineTotal(p, l.qty))+'</div></div>';
     }).join('');
     summary.innerHTML = '<h3>Order Summary</h3>'+ rows +
       '<div class="co-total"><span>Total</span><span>'+money(cart.total())+'</span></div>';
@@ -1137,8 +1202,11 @@
     return 'VH2O-' + n;
   }
   function createOrder(customer){
+    // Record the price actually charged (bulk tier included), not the list price —
+    // the order is the receipt, and the tier must not be recomputed later.
     var items = cartData.map(function(l){ var p = productBySku[l.sku];
-      return { sku:l.sku, title:p?p.title:l.sku, qty:l.qty, price:p?p.amount:0 }; });
+      return { sku:l.sku, title:p?p.title:l.sku, qty:l.qty,
+               price:p?unitPrice(p, l.qty):0, bulk:isBulk(p, l.qty) }; });
     var order = { no:nextOrderNo(), date:new Date().toISOString(), customer:customer,
       items:items, total:cart.total(), fulfilment:'Collection', status:'PENDING' };
     var orders = loadOrders(); orders.push(order); saveOrders(orders);
@@ -1223,6 +1291,10 @@
     var priceHtml = priced
       ? '<div class="card-amount">'+money(p.amount)+' <span class="sub">'+p.price+'</span></div>'
       : '<div class="card-price">'+p.price+'</div>';
+    if(priced && p.bulk){
+      priceHtml += '<div class="card-bulk">Bulk <b>'+money(p.bulk.amount)+'</b> each · from '+
+        p.bulk.min+' (cases of '+p.bulk.batch+')</div>';
+    }
     var qtyHtml = priced
       ? '<div class="qty-row"><span class="qty-label">Qty</span>'+
         '<div class="qty"><button type="button" data-dec aria-label="Decrease quantity">−</button>'+
@@ -1258,6 +1330,9 @@
   // products (home + products page)
   var hp = document.getElementById('homeProducts'), pp = document.getElementById('productsPage');
   products.forEach(function(p){ hp.appendChild(productCard(p)); pp.appendChild(productCard(p)); });
+  // alkaline range (home + products page)
+  var ha = document.getElementById('homeAlkaline'), ap = document.getElementById('alkalinePage');
+  alkalineProducts.forEach(function(p){ ha.appendChild(productCard(p)); ap.appendChild(productCard(p)); });
   // why (home grid + about cards)
   var wg = document.getElementById('whyGrid'), aw = document.getElementById('aboutWhy');
   whyChoose.forEach(function(w){
